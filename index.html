@@ -1,4 +1,4 @@
-<!doctype html> <html lang=zh-CN> <head> <meta charset=utf-8> <meta name=viewport content="width=device-width,initial-scale=1"> <title>Ubuntu Web SSH</title><link rel=icon href=data:,> <link rel=stylesheet href=https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css> <style>*{box-sizing:border-box}:root{--bg:#0d1117;--panel:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--blue:#2f81f7;--green:#3fb950;--red:#f85149}body,html{height:100%;margin:0}body{display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{color:var(--text);background:#21262d;border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}button:hover:not(:disabled){background:#30363d;border-color:#8b949e}button:disabled{opacity:.4;cursor:not-allowed}button.primary{background:var(--blue);border-color:var(--blue);color:#fff}button.danger{color:#ff7b72}header{height:52px;flex:0 0 52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:#010409;border-bottom:1px solid var(--line)}header strong{font-size:16px;white-space:nowrap}header strong span{color:var(--muted);font-weight:500}.target{color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:32vw}.status{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:12px}.status i{width:8px;height:8px;border-radius:50%;background:#6e7681}.status.ok i{background:var(--green);box-shadow:0 0 6px var(--green)}.spacer{flex:1}main{flex:1;min-height:0;display:flex}.terminal-pane{flex:1;min-width:0;min-height:0;padding:10px;background:#0b0f14}#terminal{width:100%;height:100%}#terminal .xterm{height:100%}#terminal .xterm-viewport{scrollbar-width:thin;scrollbar-color:rgba(139,148,158,.28) transparent}#terminal .xterm-viewport::-webkit-scrollbar{width:6px;height:6px}#terminal .xterm-viewport::-webkit-scrollbar-track{background:transparent}#terminal .xterm-viewport::-webkit-scrollbar-thumb{background:rgba(139,148,158,.25);border-radius:3px}#terminal .xterm-viewport::-webkit-scrollbar-thumb:hover{background:rgba(139,148,158,.5)}aside{width:326px;flex:0 0 326px;overflow:auto;padding:12px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}.panel h2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.metric{margin:10px 0 12px}.metric:last-of-type{margin-bottom:2px}.metric-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;font-size:12px}.metric-head span:first-child{color:var(--muted);white-space:nowrap}.metric-head b{font-family:ui-monospace,Consolas,monospace;font-weight:500;font-size:12px;text-align:right}canvas.bar{display:block;width:100%;height:12px}.field{display:flex;gap:8px;margin-top:8px}.field input{min-width:0;flex:1}input{background:#0d1117;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 9px;outline:0}input:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(47,129,247,.2)}input[type=file]{font-size:12px;width:100%;padding:6px}.hint{color:var(--muted);font-size:11px;margin:8px 0 0;line-height:1.5}.hint.err,.status-line.err{color:var(--red)}.status-line{font-size:12px;color:var(--muted);margin-top:8px;min-height:18px;word-break:break-word}.status-line.ok{color:var(--green)}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.keys button{padding:6px 0;font-family:ui-monospace,Consolas,monospace;font-size:12px}.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(1,4,9,.78);backdrop-filter:blur(5px);z-index:20;opacity:0;visibility:hidden;transition:.18s}.overlay.show{opacity:1;visibility:visible}.login-card{width:min(400px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}.login-card h1{font-size:20px;margin:0 0 4px}.login-card p{font-size:12px;color:var(--muted);margin:0 0 18px}.login-card label{display:block;margin-top:10px;font-size:12px;color:var(--muted)}.login-card input{width:100%;margin-top:4px;padding:9px 10px}.login-card .primary{width:100%;margin-top:18px;padding:9px}.form-error{color:var(--red);font-size:12px;min-height:18px;margin-top:10px}#toast{position:fixed;right:18px;bottom:18px;max-width:min(420px,calc(100vw - 36px));background:#21262d;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:6px;padding:10px 14px;font-size:13px;box-shadow:0 8px 28px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s;z-index:30}#toast.show{opacity:1;transform:none}#toast.err{border-left-color:var(--red)}#toast.ok{border-left-color:var(--green)}.history{position:relative;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.history-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10px;color:var(--muted);white-space:nowrap}.legend{display:flex;gap:7px}.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px}#historyChart{display:block;width:100%;height:90px;margin-top:2px}.chart-tip{position:absolute;top:18px;z-index:2;display:none;flex-direction:column;gap:2px;padding:5px 7px;background:rgba(13,17,23,.94);border:1px solid var(--line);border-radius:5px;font:10px/1.35 ui-monospace,Consolas,monospace;color:var(--text);pointer-events:none;white-space:nowrap}.chart-tip.show{display:flex}.chart-tip i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px}@media(max-width:860px){main{flex-direction:column}.terminal-pane{min-height:52vh}aside{width:auto;flex:1 1 auto;border-left:0;border-top:1px solid var(--line)}.target{max-width:20vw}}</style> </head> <body> <header><strong>Ubuntu <span>Web SSH</span></strong><span id=target class=target>未连接</span><span id=status class=status><i></i><span id=statusText>未连接</span></span><span class=spacer></span><button id=reconnectBtn disabled=disabled>重连终端</button><button id=disconnectBtn class=danger disabled=disabled>断开</button></header> <main> <section class=terminal-pane> <div id=terminal></div> </section> <aside> <section class=panel> <h2>资源监控 <span id=metricsStatus class=hint style=margin:0>等待连接</span></h2> <div class=metric> <div class=metric-head><span>CPU 使用率</span><b id=cpuText>--</b></div><canvas id=cpuBar class=bar></canvas> </div> <div class=metric> <div class=metric-head><span>内存</span><b id=memText>--</b></div><canvas id=memBar class=bar></canvas> </div> <div class=metric> <div class=metric-head><span>根分区 /</span><b id=diskText>--</b></div><canvas id=diskBar class=bar></canvas> </div> <div class=history> <div class=history-head><span>最近 2 分钟</span><span class=legend><span><i style=background:#3987e5></i>CPU</span><span><i style=background:#d95926></i>内存</span><span><i style=background:#199e70></i>磁盘</span></span></div> <canvas id=historyChart role=img aria-label="CPU、内存和磁盘使用率最近两分钟折线图"></canvas> <div id=chartTip class=chart-tip></div> </div> </section> <section class=panel> <h2>文件传输</h2> <input id=fileInput type=file> <div class=field><input id=uploadPath value=/tmp/ placeholder="远程目标路径，如 /tmp/file.zip"><button id=uploadBtn>上传</button> </div> <div class=field><input id=downloadPath value=/etc/hostname placeholder=远程文件路径><button id=downloadBtn>下载</button></div> <div id=fileStatus class=status-line>选择文件后可修改完整目标路径；下载支持任意远程路径。</div> </section> <section class=panel> <h2>screen 窗口</h2> <div class=hint style=margin:0>先启动 screen -S name，再点击按钮发送 Ctrl+A + 按键。</div> <div class=keys><button data-screen=n>N</button><button data-screen=p>P</button><button data-screen=0>0</button><button data-screen=1>1</button><button data-screen=2>2</button><button data-screen=3>3</button><button data-screen=4>4</button><button data-screen=5>5</button><button data-screen=6>6</button><button data-screen=7>7</button><button data-screen=8>8</button><button data-screen=9>9</button></div> </section> </aside> </main> <div id=login class="overlay show"> <form id=connectForm class=login-card> <h1>连接 Ubuntu Server</h1> <p>主机和端口会记住；密码仅保存在本服务进程内存中，不写入磁盘。</p> <label for=host>主机 / IP<input id=host placeholder=192.168.1.10 required autocomplete=off></label> <label for=port>端口<input id=port type=number value=22 min=1 max=65535 required></label> <label for=username>用户名<input id=username placeholder=ubuntu required autocomplete=username></label> <label for=password>密码<input id=password type=password required autocomplete=current-password></label> <div id=formError class=form-error></div> <button id=connectBtn class=primary type=submit>连接</button> </form> </div> <div id=toast></div> <script src=https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.js></script> <script src=https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.js></script> <script> const $ = (id) => document.getElementById(id);
+<!doctype html> <html lang=zh-CN> <head> <meta charset=utf-8> <meta name=viewport content="width=device-width,initial-scale=1"> <title>Ubuntu Web SSH</title><link rel=icon href=data:,> <link rel=stylesheet href=https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css> <style>*{box-sizing:border-box}:root{--bg:#0d1117;--panel:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--blue:#2f81f7;--green:#3fb950;--red:#f85149}body,html{height:100%;margin:0}body{display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{color:var(--text);background:#21262d;border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}button:hover:not(:disabled){background:#30363d;border-color:#8b949e}button:disabled{opacity:.4;cursor:not-allowed}button.primary{background:var(--blue);border-color:var(--blue);color:#fff}button.danger{color:#ff7b72}header{height:52px;flex:0 0 52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:#010409;border-bottom:1px solid var(--line)}header strong{font-size:16px;white-space:nowrap}header strong span{color:var(--muted);font-weight:500}.target{color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:32vw}.status{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:12px}.status i{width:8px;height:8px;border-radius:50%;background:#6e7681}.status.ok i{background:var(--green);box-shadow:0 0 6px var(--green)}.spacer{flex:1}main{flex:1;min-height:0;display:flex}.terminal-pane{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0;min-height:0;padding:10px;background:#0b0f14}#terminal{width:100%;flex:1;min-height:0}#terminal .xterm{height:100%}#terminal .xterm-viewport{scrollbar-width:thin;scrollbar-color:rgba(139,148,158,.28) transparent}#terminal .xterm-viewport::-webkit-scrollbar{width:6px;height:6px}#terminal .xterm-viewport::-webkit-scrollbar-track{background:transparent}#terminal .xterm-viewport::-webkit-scrollbar-thumb{background:rgba(139,148,158,.25);border-radius:3px}#terminal .xterm-viewport::-webkit-scrollbar-thumb:hover{background:rgba(139,148,158,.5)}.side-pane{flex:0 0 auto;min-width:240px;max-width:70vw;overflow:auto;padding:10px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:10px;background:#0d1117}.side-pane.hidden,.resizer.hidden{display:none}#filePane{width:440px;overflow:hidden}#monitorPane{width:320px}.file-panel{flex:1;min-height:0;display:flex;flex-direction:column;padding:10px}.resizer{width:9px;flex:0 0 9px;position:relative;z-index:2;cursor:col-resize;touch-action:none;background:transparent}.resizer::after{content:"";position:absolute;inset:0 4px;background:transparent;transition:.15s}.resizer:hover::after,.resizer.dragging::after{background:var(--blue)}body.resizing{cursor:col-resize;user-select:none}button.toggle{padding:4px 9px;font-size:12px;color:var(--muted)}button.toggle.active{color:var(--text);background:#21262d;border-color:#484f58}.sys-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}.sys-item{min-width:0}.sys-item span{display:block;margin-bottom:1px;color:var(--muted);font-size:10px}.sys-item b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 11px/1.4 ui-monospace,Consolas,monospace}.sys-item.wide{grid-column:1/-1}.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}.panel h2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.metric{margin:10px 0 12px}.metric:last-of-type{margin-bottom:2px}.metric.compact{margin:6px 0}.metric-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;font-size:12px}.metric-head span:first-child{color:var(--muted);white-space:nowrap}.metric-head b{font-family:ui-monospace,Consolas,monospace;font-weight:500;font-size:12px;text-align:right}canvas.bar{display:block;width:100%;height:12px}.field{display:flex;gap:8px;margin-top:8px}.field input{min-width:0;flex:1}input{background:#0d1117;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 9px;outline:0}input:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(47,129,247,.2)}input[type=file]{font-size:12px;width:100%;padding:6px}.hint{color:var(--muted);font-size:11px;margin:8px 0 0;line-height:1.5}.hint.err,.status-line.err{color:var(--red)}.status-line{font-size:12px;color:var(--muted);margin-top:8px;min-height:18px;word-break:break-word}.status-line.ok{color:var(--green)}select{background:#0d1117;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 9px;outline:0}select:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(47,129,247,.2)}.saved-host-row{display:flex;gap:8px;margin-top:4px}.saved-host-row select{flex:1;min-width:0}.saved-host-row button{flex:0 0 auto;padding:7px 10px}.cmd-hints{flex:0 0 auto;display:flex;flex-direction:column;gap:5px;max-height:96px;overflow:hidden;padding:6px 9px;background:#0f141b;border:1px solid #21262d;border-radius:7px;font:11px/1.5 ui-monospace,Consolas,monospace}.cmd-hints[hidden]{display:none}.cmd-hint-head{display:flex;align-items:center;gap:6px;min-width:0}.cmd-hint-actions{margin-left:auto;display:flex;gap:4px;flex:0 0 auto}.cmd-toggle{padding:0 7px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:10px/1.7 ui-monospace,Consolas,monospace}.cmd-toggle:hover:not(:disabled){background:#1f2630;border-color:#484f58;color:var(--text)}.cmd-toggle.active{color:#c9d1d9;border-color:#3b4655;background:#1b222c}.cmd-preview{display:flex;gap:8px;align-items:baseline;min-width:0;white-space:nowrap;overflow:hidden}.cmd-preview[hidden]{display:none}.cmd-label{flex:0 0 auto;color:var(--muted);font-size:10px;letter-spacing:.08em}.cmd-preview code{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none}.cmd-preview code::-webkit-scrollbar{display:none}.cmd-preview code.placeholder{color:#484f58}.tok-cmd{color:#79c0ff;font-weight:600}.tok-flag{color:#ffa657}.tok-str{color:#a5d6ff}.tok-var{color:#d2a8ff}.tok-path{color:#7ee787}.cmd-list{display:flex;flex-wrap:nowrap;gap:5px;min-height:24px;overflow-x:auto;overflow-y:hidden;padding-bottom:1px;scrollbar-width:thin;scrollbar-color:rgba(139,148,158,.28) transparent}.cmd-list::-webkit-scrollbar{height:4px}.cmd-list::-webkit-scrollbar-thumb{background:rgba(139,148,158,.28);border-radius:2px}.cmd-item{flex:0 0 auto;display:flex;gap:6px;align-items:baseline;min-width:0;max-width:100%;padding:3px 7px;border:1px solid transparent;border-radius:5px;background:#0d1117;color:var(--text);font:inherit;text-align:left;cursor:pointer}.cmd-item:hover,.cmd-item:focus{border-color:var(--blue);background:#1f2630}.cmd-item mark{background:transparent;color:#79c0ff;font-weight:600}.cmd-item small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}.cmd-empty{color:var(--muted)}.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(1,4,9,.78);backdrop-filter:blur(5px);z-index:20;opacity:0;visibility:hidden;transition:.18s}.overlay.show{opacity:1;visibility:visible}.login-card{width:min(400px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}.login-card h1{font-size:20px;margin:0 0 4px}.login-card p{font-size:12px;color:var(--muted);margin:0 0 18px}.login-card label{display:block;margin-top:10px;font-size:12px;color:var(--muted)}.login-card input{width:100%;margin-top:4px;padding:9px 10px}.login-card .primary{width:100%;margin-top:18px;padding:9px}.form-error{color:var(--red);font-size:12px;min-height:18px;margin-top:10px}#toast{position:fixed;right:18px;bottom:18px;max-width:min(420px,calc(100vw - 36px));background:#21262d;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:6px;padding:10px 14px;font-size:13px;box-shadow:0 8px 28px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s;z-index:30}#toast.show{opacity:1;transform:none}#toast.err{border-left-color:var(--red)}#toast.ok{border-left-color:var(--green)}.charts{display:flex;flex-direction:column;gap:14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.chart-block{min-width:0}.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}.chart-title{font-size:11px;color:var(--text);font-weight:500}.chart-range{color:var(--muted);font-size:10px;font-weight:400;white-space:nowrap}.series-toggles{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:7px}.series-toggle{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:10px/1.5 ui-monospace,Consolas,monospace;opacity:.6;transition:opacity .15s,border-color .15s,background .15s}.series-toggle:hover:not(:disabled){background:#1f2630;border-color:#484f58;color:var(--text)}.series-toggle.active{opacity:1;color:var(--text);background:#1b222c;border-color:#3b4655}.series-toggle i{width:6px;height:6px;border-radius:50%;flex:0 0 auto}.series-toggle b{font-weight:500;color:var(--muted)}.series-toggle.active b{color:var(--text)}.chart-wrap{position:relative}.chart-canvas{display:block;width:100%;height:108px}.chart-tip{position:absolute;top:6px;z-index:2;display:none;flex-direction:column;gap:2px;padding:5px 7px;background:rgba(13,17,23,.96);border:1px solid var(--line);border-radius:5px;box-shadow:0 4px 14px rgba(0,0,0,.35);font:10px/1.4 ui-monospace,Consolas,monospace;color:var(--text);pointer-events:none;white-space:nowrap}.chart-tip.show{display:flex}.chart-tip .tip-time{color:var(--muted);margin-bottom:1px}.chart-tip .tip-row{display:flex;align-items:center;gap:5px}.chart-tip i{display:inline-block;width:6px;height:6px;border-radius:50%;flex:0 0 auto}.tree{flex:1;min-height:120px;overflow:auto;margin-top:8px;padding:4px;border:1px solid var(--line);border-radius:6px;background:#0d1117;font:12px/1.5 ui-monospace,Consolas,monospace}.tree-row{display:flex;align-items:center;gap:3px;min-height:27px;padding-right:4px;border-radius:5px}.tree-row:hover{background:#1f2630}.tree-toggle{width:20px;padding:0;background:none;border:0;color:var(--muted);font-size:11px}.tree-toggle:hover:not(:disabled){background:none;border-color:transparent;color:var(--text)}.tree-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;background:none;border:0;padding:0;color:var(--text);font:inherit;cursor:pointer}.tree-name:hover{color:var(--blue);background:none;border-color:transparent}.tree-size{color:var(--muted);font-size:10px;white-space:nowrap;margin-right:3px}.tree-row button.mini{padding:2px 5px;font-size:10px;background:none;border:0;color:var(--muted);opacity:.5}.tree-row:hover button.mini,.tree-row button.mini:focus{opacity:1}.tree-row button.mini:hover{color:var(--text);background:#30363d;border-color:var(--line)}.tree-empty,.tree-loading{padding:6px;color:var(--muted)}.transfer{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.transfer h3{display:flex;justify-content:space-between;gap:8px;margin:0 0 6px;color:var(--muted);font-size:11px;font-weight:500}.transfer h3 small{font-weight:400;opacity:.75}.transfer .field{margin-top:6px}.power-card h2{margin:0 0 4px;font-size:18px}.power-countdown{margin-top:14px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:#0d1117;color:var(--muted);font-size:12px}.power-countdown.err{color:var(--red)}.power-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.power-overlay{z-index:35}#editor{z-index:25}.editor-card{width:min(760px,calc(100vw - 32px));height:min(70vh,620px);display:flex;flex-direction:column;gap:10px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}.editor-card h2{margin:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.editor-card textarea{flex:1;min-height:0;resize:none;padding:10px;background:#0d1117;color:var(--text);border:1px solid var(--line);border-radius:6px;font:13px/1.5 ui-monospace,Consolas,monospace;outline:0}.editor-card textarea:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(47,129,247,.2)}.editor-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px}.editor-actions .hint{flex:1;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:860px){main{flex-direction:column}.terminal-pane{min-height:52vh}.side-pane{width:auto!important;max-width:none;min-width:0;flex:1 1 auto;border-left:0;border-top:1px solid var(--line)}#filePane{overflow:visible}.resizer{display:none}.target{max-width:20vw}header{gap:6px;padding:0 8px}header strong span,.status{display:none}header button{white-space:nowrap}}</style> </head> <body> <header><strong>Ubuntu <span>Web SSH</span></strong><span id=target class=target>未连接</span><span id=status class=status><i></i><span id=statusText>未连接</span></span><span class=spacer></span><button id=fileToggle class="toggle active" aria-pressed=true title=显示或隐藏文件面板>文件</button><button id=monitorToggle class="toggle active" aria-pressed=true title=显示或隐藏监控面板>监控</button><button id=reconnectBtn disabled=disabled>重连终端</button><button id=disconnectBtn class=danger disabled=disabled>断开</button><button id=powerBtn class=danger disabled=disabled>关机</button></header> <main> <section class=terminal-pane> <div id=terminal></div> <div id=cmdHints class=cmd-hints> <div class=cmd-hint-head><span class=cmd-label>命令助手</span><div class=cmd-hint-actions><button id=cmdPreviewToggle class="cmd-toggle active" type=button aria-pressed=true title="显示或隐藏命令预览">预览</button></div></div> <div id=cmdPreviewRow class=cmd-preview><span class=cmd-label>预览</span><code id=cmdPreview class=placeholder>输入命令时显示高亮预览</code></div> <div id=cmdList class=cmd-list></div> </div> </section> <div id=fileResizer class=resizer title=拖动调整文件面板></div> <aside id=filePane class=side-pane> <section class="panel file-panel"> <h2>文件管理 <span id=treeStatus class=hint style=margin:0>等待连接</span></h2> <div class=field><input id=treePath value=/ placeholder=远程目录路径><button id=treeRefresh>刷新</button></div> <div class=field><button id=newFileBtn>新建文件</button><button id=newDirBtn>新建文件夹</button></div> <div id=tree class=tree><div class=tree-empty>连接后显示目录。</div></div> <div class=transfer> <h3><span>上传文件</span><small>下载请点文件行的「下载」</small></h3> <input id=fileInput type=file> <div class=field><input id=uploadPath value=/tmp/ placeholder="远程目标路径，如 /tmp/file.zip"><button id=uploadBtn>上传</button></div> <div id=fileStatus class=status-line>选择文件后可修改完整目标路径。</div> </div> </section> </aside> <div id=monitorResizer class=resizer title=拖动调整监控面板></div> <aside id=monitorPane class=side-pane> <section class=panel> <h2>系统信息 <span id=sysStatus class=hint style=margin:0>等待连接</span></h2> <div class=sys-grid> <div class=sys-item><span>主机名</span><b id=sysHost>--</b></div> <div class=sys-item><span>运行时间</span><b id=sysUptime>--</b></div> <div class="sys-item wide"><span>系统</span><b id=sysOS>--</b></div> <div class=sys-item><span>内核</span><b id=sysKernel>--</b></div> <div class=sys-item><span>架构</span><b id=sysArch>--</b></div> <div class="sys-item wide"><span>CPU</span><b id=sysCpu>--</b></div> <div class=sys-item><span>核心</span><b id=sysCores>--</b></div> <div class=sys-item><span>负载</span><b id=sysLoad>--</b></div> </div> </section> <section class=panel> <h2>资源监控 <span id=metricsStatus class=hint style=margin:0>等待连接</span></h2> <div class=metric> <div class=metric-head><span>CPU 使用率</span><b id=cpuText>--</b></div><canvas id=cpuBar class=bar></canvas> </div> <div class=metric> <div class=metric-head><span>内存</span><b id=memText>--</b></div><canvas id=memBar class=bar></canvas> </div> <div class=metric> <div class=metric-head><span>根分区 /</span><b id=diskText>--</b></div><canvas id=diskBar class=bar></canvas> </div> <div class="metric compact"><div class=metric-head><span>磁盘 IO</span><b id=ioText>--</b></div></div> <div class="metric compact"><div class=metric-head><span>网络吞吐</span><b id=netText>--</b></div></div> <div class=charts> <div class=chart-block> <div class=chart-head><span class=chart-title>占用率</span><span class=chart-range>最近 2 分钟</span></div> <div id=usageSeries class=series-toggles role=group aria-label=选择占用率指标></div> <div class=chart-wrap><canvas id=usageChart class=chart-canvas role=img aria-label="CPU、内存和磁盘占用率折线图"></canvas><div id=usageTip class=chart-tip></div></div> </div> <div class=chart-block> <div class=chart-head><span class=chart-title>磁盘 IO 与网络</span><span class=chart-range>最近 2 分钟</span></div> <div id=rateSeries class=series-toggles role=group aria-label=选择磁盘与网络指标></div> <div class=chart-wrap><canvas id=rateChart class=chart-canvas role=img aria-label="磁盘读写与网络吞吐折线图"></canvas><div id=rateTip class=chart-tip></div></div> </div> </div> </section> </aside> </main> <div id=login class="overlay show"> <form id=connectForm class=login-card> <h1>连接 Ubuntu Server</h1> <p>已保存主机会记住地址、端口和用户名；密码仅保存在本服务进程内存中，不写入磁盘。</p> <label for=savedHosts>已保存主机</label> <div class=saved-host-row><select id=savedHosts><option value="">选择已保存主机…</option></select><button id=savedHostDelete type=button>删除</button></div> <label for=host>主机 / IP<input id=host placeholder=192.168.1.10 required autocomplete=off></label> <label for=port>端口<input id=port type=number value=22 min=1 max=65535 required></label> <label for=username>用户名<input id=username placeholder=ubuntu required autocomplete=username></label> <label for=password>密码<input id=password type=password required autocomplete=current-password></label> <div id=formError class=form-error></div> <button id=connectBtn class=primary type=submit>连接</button> </form> </div> <div id=power class="overlay power-overlay"> <div class="login-card power-card"> <h2>远程电源操作</h2> <p>服务器会立即关机或重启，当前 SSH 连接与正在运行的任务都会中断。</p> <div id=powerCountdown class=power-countdown>冷静期 3 秒…</div> <div class=power-actions><button id=powerCancel>取消</button><button id=powerReboot disabled=disabled>重启</button><button id=powerShutdown class=danger disabled=disabled>关机</button></div> </div> </div> <div id=editor class=overlay> <div class=editor-card> <h2 id=editorTitle>编辑文件</h2> <textarea id=editorText spellcheck=false placeholder=文件内容></textarea> <div class=editor-actions><span id=editorStatus class=hint></span><button id=editorClose>关闭</button><button id=editorSave class=primary>保存</button></div> </div> </div> <div id=toast></div> <script src=https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.js></script> <script src=https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.js></script> <script> const $ = (id) => document.getElementById(id);
     const term = new Terminal({
       cursorBlink: true, fontFamily: '"Cascadia Mono","JetBrains Mono",Consolas,monospace', fontSize: 14, lineHeight: 1.15, scrollback: 5000,
       theme: { background: '#0b0f14', foreground: '#d7e1ea', cursor: '#7ee787', selectionBackground: '#264f78' }
@@ -12,13 +12,42 @@
     let everOpened = false;
     let metricsTimer = null;
     let metricsBusy = false;
-    let lastMetrics = { cpu: 0, mem: 0, disk: 0 };
+    let editorPath = '';
+    let editorReady = false;
+    let lastMetrics = { cpu: null, mem: null, disk: null, ioRead: null, ioWrite: null, netRx: null, netTx: null };
     const HISTORY_SIZE = 40;
-    const CHART_KEYS = ['cpu', 'mem', 'disk'];
-    const CHART_COLORS = ['#3987e5', '#d95926', '#199e70'];
+    const SERIES = {
+      cpu: { label: 'CPU', color: '#3987e5', percent: true },
+      mem: { label: '内存', color: '#d95926', percent: true },
+      disk: { label: '磁盘占用', color: '#199e70', percent: true },
+      ioRead: { label: '磁盘读', color: '#3987e5' },
+      ioWrite: { label: '磁盘写', color: '#d95926' },
+      netRx: { label: '网络↓', color: '#199e70' },
+      netTx: { label: '网络↑', color: '#c98500' },
+    };
+    const CHARTS = {
+      usage: { canvas: 'usageChart', tip: 'usageTip', toggles: 'usageSeries', keys: ['cpu', 'mem', 'disk'], defaults: ['cpu', 'mem'], mode: 'percent' },
+      rate: { canvas: 'rateChart', tip: 'rateTip', toggles: 'rateSeries', keys: ['ioRead', 'ioWrite', 'netRx', 'netTx'], defaults: ['ioRead', 'ioWrite'], mode: 'rate' },
+    };
+    const SERIES_KEY = 'webssh.chartSeries';
+    let visibleSeries = {
+      usage: CHARTS.usage.defaults.slice(),
+      rate: CHARTS.rate.defaults.slice(),
+    };
     let chartHistory = [];
-    let hoverIndex = -1;
+    let hoverIndex = { usage: -1, rate: -1 };
+    let fitFrame = 0;
     let toastTimer = null;
+    let systemBootTime = 0;
+    let powerTimer = null;
+    let powerBusy = false;
+    let hintTimer = null;
+    let hintEntries = [];
+    let hintSignature = '';
+    const PREVIEW_KEY = 'webssh.preview';
+    let previewEnabled = localStorage.getItem(PREVIEW_KEY) !== '0';
+    const PANE_KEY = 'webssh.panes';
+    const HOSTS_KEY = 'webssh.hosts';
     function showToast(text, type = '') {
       const el = $('toast');
       clearTimeout(toastTimer);
@@ -27,7 +56,7 @@
       toastTimer = setTimeout(() => { el.className = ''; }, 3500);
     }
     function setStatus(text, ok = false) { $('status').classList.toggle('ok', ok); $('statusText').textContent = text; }
-    function updateButtons(connected = false) { $('reconnectBtn').disabled = connected || !sessionId; $('disconnectBtn').disabled = !sessionId; }
+    function updateButtons(connected = false) { $('reconnectBtn').disabled = connected || !sessionId; $('disconnectBtn').disabled = !sessionId; $('powerBtn').disabled = !sessionId; }
     function showLogin(message = '') {
       $('formError').textContent = message;
       $('connectBtn').disabled = false;
@@ -47,6 +76,12 @@
       sessionStorage.removeItem('webssh.target');
       $('target').textContent = '未连接';
       updateButtons(false);
+      $('tree').innerHTML = '<div class=tree-empty>连接后显示目录。</div>';
+      setTreeStatus('等待连接');
+      closeEditor();
+      closePower();
+      resetSystemInfo();
+      hideHints();
     }
     function send(message) {
       if (!socket || socket.readyState !== WebSocket.OPEN) return false;
@@ -54,6 +89,10 @@
       return true;
     }
     function fitTerminal() { try { fitAddon.fit(); } catch (_) { } }
+    function scheduleFit() {
+      if (fitFrame) return;
+      fitFrame = requestAnimationFrame(() => { fitFrame = 0; fitTerminal(); });
+    }
     function openSocket() {
       if (!sessionId) return showLogin();
       if (socket) {
@@ -75,6 +114,8 @@
         fitTerminal();
         term.focus();
         startMetrics();
+        loadTree();
+        loadSystemInfo();
         showToast('终端已连接', 'ok');
       };
       ws.onmessage = (event) => {
@@ -86,6 +127,7 @@
         if (ws !== socket) return;
         socket = null;
         stopMetrics();
+        hideHints();
         updateButtons(false);
         if (event.code === 4001) {
           clearSession();
@@ -128,6 +170,7 @@
     const fmtMB = (mb) => mb >= 1024 ? `${(mb / 1024).toFixed(1)} GB` : `${mb} MB`;
     const fmtBytes = (n) => n >= 1073741824 ? `${(n / 1073741824).toFixed(2)} GB`
       : n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.ceil(n / 1024)} KB`;
+    const fmtRate = (n) => `${fmtBytes(Math.max(0, Math.round(n)))}/s`;
     function roundRect(ctx, x, y, w, h, r) {
       r = Math.min(r, h / 2, w / 2);
       ctx.beginPath();
@@ -164,73 +207,383 @@
       drawBar('memBar', lastMetrics.mem);
       drawBar('diskBar', lastMetrics.disk);
     }
-    function drawChart() {
-      const canvas = $('historyChart'), width = canvas.clientWidth, height = canvas.clientHeight, dpr = window.devicePixelRatio || 1;
-      if (!width) return;
-      if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) { canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr); }
-      const left = 27, right = 9, top = 8, bottom = 14, plotW = width - left - right, plotH = height - top - bottom;
-      const ctx = canvas.getContext('2d'), y = (v) => top + plotH * (1 - Math.max(0, Math.min(100, Number(v) || 0)) / 100);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, width, height);
-      ctx.font = '9px ui-monospace,Consolas,monospace'; ctx.textBaseline = 'middle'; ctx.lineWidth = 1; ctx.strokeStyle = '#2c2c2a'; ctx.fillStyle = '#898781';
-      [0, 50, 100].forEach((v) => { const gy = Math.round(y(v)) + 0.5; ctx.beginPath(); ctx.moveTo(left, gy); ctx.lineTo(width - right, gy); ctx.stroke(); ctx.fillText(String(v), 2, gy); });
-      if (!chartHistory.length) { ctx.fillStyle = '#484f58'; ctx.fillText('等待采样…', left + 6, top + plotH / 2); return; }
-      const x = (i) => left + plotW - (chartHistory.length - 1 - i) * plotW / (HISTORY_SIZE - 1);
-      ctx.lineWidth = 2; ctx.lineJoin = ctx.lineCap = 'round';
-      CHART_KEYS.forEach((key, series) => {
-        ctx.beginPath();
-        chartHistory.forEach((sample, i) => { const px = x(i), py = y(sample[key]); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
-        ctx.strokeStyle = CHART_COLORS[series]; ctx.stroke();
-        const ex = x(chartHistory.length - 1), ey = y(chartHistory[chartHistory.length - 1][key]);
-        ctx.beginPath(); ctx.arc(ex, ey, 5, 0, Math.PI * 2); ctx.fillStyle = '#161b22'; ctx.fill();
-        ctx.beginPath(); ctx.arc(ex, ey, 3, 0, Math.PI * 2); ctx.fillStyle = CHART_COLORS[series]; ctx.fill();
+    function loadSeriesPrefs() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(SERIES_KEY) || '{}');
+        Object.entries(CHARTS).forEach(([name, def]) => {
+          if (!Array.isArray(saved[name])) return;
+          const keys = [...new Set(saved[name])].filter((key) => def.keys.includes(key));
+          visibleSeries[name] = def.keys.filter((key) => keys.includes(key));
+        });
+      } catch (_) { }
+    }
+    function saveSeriesPrefs() {
+      localStorage.setItem(SERIES_KEY, JSON.stringify(visibleSeries));
+    }
+    function seriesValueText(key, value) {
+      if (value === null || value === undefined) return '--';
+      return SERIES[key].percent ? `${Math.round(value)}%` : fmtRate(value);
+    }
+    function renderSeriesToggles() {
+      Object.entries(CHARTS).forEach(([name, def]) => {
+        const box = $(def.toggles);
+        box.replaceChildren();
+        def.keys.forEach((key) => {
+          const series = SERIES[key];
+          const active = visibleSeries[name].includes(key);
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'series-toggle' + (active ? ' active' : '');
+          button.dataset.chart = name;
+          button.dataset.key = key;
+          button.setAttribute('aria-pressed', String(active));
+          button.title = `显示或隐藏${series.label}`;
+          const dot = document.createElement('i');
+          dot.style.background = series.color;
+          const label = document.createElement('span');
+          label.textContent = series.label;
+          const value = document.createElement('b');
+          value.dataset.value = `${name}:${key}`;
+          value.textContent = '--';
+          button.append(dot, label, value);
+          box.append(button);
+        });
+        box.addEventListener('click', (event) => {
+          const button = event.target.closest('.series-toggle');
+          if (button) toggleSeries(button);
+        });
       });
-      if (hoverIndex >= 0 && hoverIndex < chartHistory.length) {
-        const hx = x(hoverIndex); ctx.strokeStyle = '#8b949e'; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(hx, top); ctx.lineTo(hx, top + plotH); ctx.stroke();
-        CHART_KEYS.forEach((key, series) => {
-          const py = y(chartHistory[hoverIndex][key]);
-          ctx.beginPath(); ctx.arc(hx, py, 4, 0, Math.PI * 2); ctx.fillStyle = '#161b22'; ctx.fill();
-          ctx.beginPath(); ctx.arc(hx, py, 2.5, 0, Math.PI * 2); ctx.fillStyle = CHART_COLORS[series]; ctx.fill();
+    }
+    function updateSeriesValues() {
+      Object.entries(CHARTS).forEach(([name, def]) => {
+        def.keys.forEach((key) => {
+          const el = document.querySelector(`[data-value="${name}:${key}"]`);
+          if (el) el.textContent = seriesValueText(key, lastMetrics[key]);
+        });
+      });
+    }
+    function toggleSeries(button) {
+      const name = button.dataset.chart, key = button.dataset.key;
+      const selected = new Set(visibleSeries[name]);
+      if (selected.has(key)) selected.delete(key); else selected.add(key);
+      visibleSeries[name] = CHARTS[name].keys.filter((candidate) => selected.has(candidate));
+      button.classList.toggle('active', selected.has(key));
+      button.setAttribute('aria-pressed', String(selected.has(key)));
+      saveSeriesPrefs();
+      hideTip(name);
+      drawChart(name);
+    }
+    function niceCeil(value) {
+      if (!(value > 0)) return 1;
+      const base = 10 ** Math.floor(Math.log10(value));
+      const scaled = value / base;
+      return (scaled <= 1 ? 1 : scaled <= 2 ? 2 : scaled <= 5 ? 5 : 10) * base;
+    }
+    function rateScale(maxBytes) {
+      let divisor = 1024, unit = 'KB/s';
+      if (maxBytes >= 1024 ** 3) { divisor = 1024 ** 3; unit = 'GB/s'; }
+      else if (maxBytes >= 1024 ** 2) { divisor = 1024 ** 2; unit = 'MB/s'; }
+      const top = niceCeil(maxBytes / divisor);
+      return { divisor, unit, top, topBytes: top * divisor };
+    }
+    function chartLayout(mode, width, height) {
+      const left = mode === 'rate' ? 52 : 26, right = 8, top = 8, bottom = 12;
+      return { left, right, top, bottom, plotW: Math.max(1, width - left - right), plotH: Math.max(1, height - top - bottom) };
+    }
+    function linePath(ctx, points) {
+      ctx.moveTo(points[0].x, points[0].y);
+      for (let index = 0; index < points.length - 1; index += 1) {
+        const p0 = points[index - 1] || points[index];
+        const p1 = points[index];
+        const p2 = points[index + 1];
+        const p3 = points[index + 2] || p2;
+        ctx.bezierCurveTo(
+          p1.x + (p2.x - p0.x) / 6, p1.y + (p2.y - p0.y) / 6,
+          p2.x - (p3.x - p1.x) / 6, p2.y - (p3.y - p1.y) / 6,
+          p2.x, p2.y
+        );
+      }
+    }
+    function seriesSegments(key, x, y) {
+      const segments = [];
+      let points = [];
+      chartHistory.forEach((sample, index) => {
+        const value = sample[key];
+        if (typeof value !== 'number' || !Number.isFinite(value)) {
+          if (points.length) segments.push(points);
+          points = [];
+        } else {
+          points.push({ x: x(index), y: y(value) });
+        }
+      });
+      if (points.length) segments.push(points);
+      return segments;
+    }
+    function drawChart(name) {
+      if ($('monitorPane').classList.contains('hidden')) return;
+      const def = CHARTS[name], canvas = $(def.canvas);
+      const width = canvas.clientWidth, height = canvas.clientHeight, dpr = window.devicePixelRatio || 1;
+      if (!width || !height) return;
+      if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+      }
+      const rate = def.mode === 'rate';
+      let maxBytes = 0;
+      if (rate) {
+        chartHistory.forEach((sample) => visibleSeries[name].forEach((key) => {
+          const value = sample[key];
+          if (typeof value === 'number' && value > maxBytes) maxBytes = value;
+        }));
+      }
+      const scale = rate ? rateScale(maxBytes) : null;
+      const topValue = rate ? scale.topBytes : 100;
+      const layout = chartLayout(def.mode, width, height);
+      const x = (index) => layout.left + layout.plotW - (chartHistory.length - 1 - index) * layout.plotW / (HISTORY_SIZE - 1);
+      const y = (value) => layout.top + layout.plotH * (1 - Math.max(0, Math.min(1, value / topValue)));
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+      ctx.font = '9px ui-monospace,Consolas,monospace';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = '#21262d';
+      ctx.fillStyle = '#6e7681';
+      const ticks = rate ? [0, scale.top / 2, scale.top] : [0, 50, 100];
+      ticks.forEach((value) => {
+        const gy = Math.round(y(value)) + 0.5;
+        ctx.beginPath();
+        ctx.moveTo(layout.left, gy);
+        ctx.lineTo(width - layout.right, gy);
+        ctx.stroke();
+        const label = rate ? `${value >= 10 ? value.toFixed(0) : value.toFixed(1)} ${scale.unit}` : `${value}%`;
+        ctx.fillText(label, 2, gy);
+      });
+      if (!chartHistory.length) {
+        ctx.fillStyle = '#484f58';
+        ctx.fillText('等待采样…', layout.left + 6, layout.top + layout.plotH / 2);
+        return;
+      }
+      const keys = visibleSeries[name];
+      if (!keys.length) {
+        ctx.fillStyle = '#484f58';
+        ctx.fillText('选择上方指标以显示', layout.left + 6, layout.top + layout.plotH / 2);
+        return;
+      }
+      if (!chartHistory.some((sample) => keys.some((key) => typeof sample[key] === 'number' && Number.isFinite(sample[key])))) {
+        ctx.fillStyle = '#484f58';
+        ctx.fillText(rate ? '正在采集速率…' : '等待采样…', layout.left + 6, layout.top + layout.plotH / 2);
+        return;
+      }
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(layout.left, layout.top, layout.plotW, layout.plotH);
+      ctx.clip();
+      const baseline = layout.top + layout.plotH;
+      const fillArea = keys.length === 1;
+      ctx.lineJoin = ctx.lineCap = 'round';
+      keys.forEach((key) => {
+        const series = SERIES[key];
+        const segments = seriesSegments(key, x, y);
+        segments.forEach((points) => {
+          if (points.length === 1) {
+            ctx.beginPath();
+            ctx.arc(points[0].x, points[0].y, 2, 0, Math.PI * 2);
+            ctx.fillStyle = series.color;
+            ctx.fill();
+            return;
+          }
+          if (fillArea) {
+            const gradient = ctx.createLinearGradient(0, layout.top, 0, baseline);
+            gradient.addColorStop(0, `${series.color}38`);
+            gradient.addColorStop(1, `${series.color}05`);
+            ctx.beginPath();
+            ctx.moveTo(points[0].x, baseline);
+            ctx.lineTo(points[0].x, points[0].y);
+            linePath(ctx, points);
+            ctx.lineTo(points[points.length - 1].x, baseline);
+            ctx.closePath();
+            ctx.fillStyle = gradient;
+            ctx.fill();
+          }
+          ctx.beginPath();
+          linePath(ctx, points);
+          ctx.strokeStyle = series.color;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+        });
+      });
+      ctx.restore();
+      keys.forEach((key) => {
+        const series = SERIES[key];
+        const last = chartHistory[chartHistory.length - 1][key];
+        if (typeof last !== 'number' || !Number.isFinite(last)) return;
+        const ex = x(chartHistory.length - 1), ey = y(last);
+        ctx.beginPath();
+        ctx.arc(ex, ey, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#161b22';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(ex, ey, 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = series.color;
+        ctx.fill();
+      });
+      const hover = hoverIndex[name];
+      if (hover >= 0 && hover < chartHistory.length) {
+        const hx = x(hover);
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = '#8b949e';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(hx, layout.top);
+        ctx.lineTo(hx, baseline);
+        ctx.stroke();
+        ctx.restore();
+        keys.forEach((key) => {
+          const value = chartHistory[hover][key];
+          if (typeof value !== 'number' || !Number.isFinite(value)) return;
+          ctx.beginPath();
+          ctx.arc(hx, y(value), 4, 0, Math.PI * 2);
+          ctx.fillStyle = '#161b22';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(hx, y(value), 2.4, 0, Math.PI * 2);
+          ctx.fillStyle = SERIES[key].color;
+          ctx.fill();
         });
       }
     }
-    function chartHover(event) {
-      if (!chartHistory.length) return;
-      const canvas = $('historyChart'), width = canvas.clientWidth, plotW = width - 36;
-      const px = Math.max(27, Math.min(width - 9, event.clientX - canvas.getBoundingClientRect().left));
-      hoverIndex = Math.max(0, Math.min(chartHistory.length - 1, Math.round(chartHistory.length - 1 - (27 + plotW - px) / (plotW / (HISTORY_SIZE - 1)))));
-      drawChart();
-      const sample = chartHistory[hoverIndex], labels = ['CPU', '内存', '磁盘'], tip = $('chartTip');
-      tip.innerHTML = `<div>${new Date(sample.time).toLocaleTimeString()}</div>` + CHART_KEYS.map((key, index) => `<span><i style=background:${CHART_COLORS[index]}></i>${labels[index]} ${sample[key].toFixed(1)}%</span>`).join('');
+    function drawCharts() {
+      drawChart('usage');
+      drawChart('rate');
+    }
+    function hideTip(name) {
+      $(CHARTS[name].tip).classList.remove('show');
+    }
+    function showTip(name, index) {
+      const def = CHARTS[name], canvas = $(def.canvas), tip = $(def.tip);
+      const sample = chartHistory[index];
+      tip.replaceChildren();
+      const time = document.createElement('span');
+      time.className = 'tip-time';
+      time.textContent = new Date(sample.time).toLocaleTimeString();
+      tip.append(time);
+      visibleSeries[name].forEach((key) => {
+        const row = document.createElement('span');
+        row.className = 'tip-row';
+        const dot = document.createElement('i');
+        dot.style.background = SERIES[key].color;
+        const text = document.createElement('span');
+        text.textContent = `${SERIES[key].label} ${seriesValueText(key, sample[key])}`;
+        row.append(dot, text);
+        tip.append(row);
+      });
+      const width = canvas.clientWidth;
+      const layout = chartLayout(def.mode, width, canvas.clientHeight);
+      const hx = layout.left + layout.plotW - (chartHistory.length - 1 - index) * layout.plotW / (HISTORY_SIZE - 1);
       tip.classList.add('show');
-      const pointX = 27 + plotW - (chartHistory.length - 1 - hoverIndex) * plotW / (HISTORY_SIZE - 1);
-      tip.style.left = `${pointX > width / 2 ? 4 : width - 108}px`;
+      tip.style.left = hx > width * 0.55 ? '4px' : 'auto';
+      tip.style.right = hx > width * 0.55 ? 'auto' : '4px';
+    }
+    function chartHover(name, event) {
+      if (!chartHistory.length) return;
+      const canvas = $(CHARTS[name].canvas);
+      const width = canvas.clientWidth;
+      const layout = chartLayout(CHARTS[name].mode, width, canvas.clientHeight);
+      const px = Math.max(layout.left, Math.min(width - layout.right, event.clientX - canvas.getBoundingClientRect().left));
+      const index = Math.max(0, Math.min(chartHistory.length - 1, Math.round(chartHistory.length - 1 - (layout.left + layout.plotW - px) / (layout.plotW / (HISTORY_SIZE - 1)))));
+      if (hoverIndex[name] === index) return;
+      hoverIndex[name] = index;
+      drawChart(name);
+      showTip(name, index);
     }
     function renderMetrics(data) {
       const has = (value) => value !== null && value !== undefined;
-      lastMetrics.cpu = has(data.cpu) ? data.cpu : 0;
-      lastMetrics.mem = data.mem ? data.mem.percent : 0;
-      lastMetrics.disk = data.disk ? data.disk.percent : 0;
+      lastMetrics.cpu = has(data.cpu) ? data.cpu : null;
+      lastMetrics.mem = data.mem && has(data.mem.percent) ? data.mem.percent : null;
+      lastMetrics.disk = data.disk && has(data.disk.percent) ? data.disk.percent : null;
+      lastMetrics.ioRead = data.rates && has(data.rates.ioRead) ? data.rates.ioRead : null;
+      lastMetrics.ioWrite = data.rates && has(data.rates.ioWrite) ? data.rates.ioWrite : null;
+      lastMetrics.netRx = data.rates && has(data.rates.netRx) ? data.rates.netRx : null;
+      lastMetrics.netTx = data.rates && has(data.rates.netTx) ? data.rates.netTx : null;
       $('cpuText').textContent = has(data.cpu) ? `${data.cpu.toFixed(1)}%` : '--';
       $('memText').textContent = data.mem ? `${fmtMB(data.mem.used)} / ${fmtMB(data.mem.total)}` : '--';
       $('diskText').textContent = data.disk ? `${data.disk.used} / ${data.disk.total}（${data.disk.percent}%）` : '--';
-      chartHistory.push({ cpu: lastMetrics.cpu, mem: lastMetrics.mem, disk: lastMetrics.disk, time: Date.now() });
+      $('ioText').textContent = data.rates ? `读 ${fmtRate(data.rates.ioRead)} · 写 ${fmtRate(data.rates.ioWrite)}` : '采集中…';
+      $('netText').textContent = data.rates ? `↓ ${fmtRate(data.rates.netRx)} · ↑ ${fmtRate(data.rates.netTx)}` : '采集中…';
+      chartHistory.push({ time: Date.now(), ...lastMetrics });
       if (chartHistory.length > HISTORY_SIZE) chartHistory.shift();
-      hoverIndex = -1;
-      $('chartTip').classList.remove('show');
+      hoverIndex = { usage: -1, rate: -1 };
+      hideTip('usage');
+      hideTip('rate');
+      updateSeriesValues();
       renderBars();
-      drawChart();
+      drawCharts();
     }
     function resetMetrics() {
-      lastMetrics = { cpu: 0, mem: 0, disk: 0 };
+      lastMetrics = { cpu: null, mem: null, disk: null, ioRead: null, ioWrite: null, netRx: null, netTx: null };
       chartHistory = [];
-      hoverIndex = -1;
-      $('chartTip').classList.remove('show');
+      hoverIndex = { usage: -1, rate: -1 };
+      hideTip('usage');
+      hideTip('rate');
       $('cpuText').textContent = $('memText').textContent = $('diskText').textContent = '--';
+      $('ioText').textContent = $('netText').textContent = '--';
       $('metricsStatus').textContent = '等待连接';
       $('metricsStatus').classList.remove('err');
+      updateSeriesValues();
       renderBars();
-      drawChart();
+      drawCharts();
+    }
+    function fmtUptime(seconds) {
+      const total = Math.max(0, Math.floor(seconds));
+      const days = Math.floor(total / 86400);
+      const hours = Math.floor(total % 86400 / 3600);
+      const mins = Math.floor(total % 3600 / 60);
+      if (days) return `${days} 天 ${hours} 小时`;
+      if (hours) return `${hours} 小时 ${mins} 分`;
+      return `${mins} 分`;
+    }
+    function setSysText(id, value) {
+      const el = $(id);
+      el.textContent = value || '--';
+      el.title = value || '';
+    }
+    function renderUptime() {
+      if (!systemBootTime) return;
+      $('sysUptime').textContent = fmtUptime((Date.now() - systemBootTime) / 1000);
+      $('sysUptime').title = new Date(systemBootTime).toLocaleString();
+    }
+    function resetSystemInfo() {
+      systemBootTime = 0;
+      ['sysHost', 'sysUptime', 'sysOS', 'sysKernel', 'sysArch', 'sysCpu', 'sysCores', 'sysLoad']
+        .forEach((id) => setSysText(id, ''));
+      $('sysStatus').classList.remove('err');
+      $('sysStatus').textContent = '等待连接';
+    }
+    async function loadSystemInfo() {
+      if (!sessionId) return;
+      $('sysStatus').classList.remove('err');
+      $('sysStatus').textContent = '读取中…';
+      try {
+        const response = await fetch(`/system?sessionId=${encodeURIComponent(sessionId)}`, { cache: 'no-store' });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+        setSysText('sysHost', data.host);
+        setSysText('sysOS', data.os);
+        setSysText('sysKernel', data.kernel);
+        setSysText('sysArch', data.arch);
+        setSysText('sysCpu', data.cpu);
+        setSysText('sysCores', data.cores ? `${data.cores} 核` : '');
+        const load = Array.isArray(data.load) ? data.load.filter(Number.isFinite) : [];
+        setSysText('sysLoad', load.length ? load.map((value) => value.toFixed(2)).join(' / ') : '');
+        systemBootTime = Number(data.bootTime) || (data.uptime ? Date.now() - data.uptime * 1000 : 0);
+        renderUptime();
+        $('sysStatus').textContent = '已读取';
+      } catch (err) {
+        $('sysStatus').classList.add('err');
+        $('sysStatus').textContent = `读取失败：${err.message}`;
+      }
     }
     async function refreshMetrics() {
       if (metricsBusy || !sessionId) return;
@@ -282,6 +635,7 @@
         try { data = JSON.parse(xhr.responseText); } catch (_) { }
         if (xhr.status >= 200 && xhr.status < 300) {
           setFileStatus(`上传成功：${data.path || destination}（${fmtBytes(file.size)}）`, 'ok');
+          loadTree();
         } else {
           setFileStatus(`上传失败：${data.error || `HTTP ${xhr.status}`}`, 'err');
         }
@@ -290,12 +644,9 @@
       xhr.onloadend = () => { button.disabled = false; };
       xhr.send(file);
     }
-    async function downloadFile() {
-      const remote = $('downloadPath').value.trim();
-      if (!remote) return setFileStatus('请填写远程文件路径', 'err');
+    async function downloadFile(remote) {
+      if (!remote) return setFileStatus('未指定远程文件路径', 'err');
       if (!sessionId) return setFileStatus('请先连接服务器', 'err');
-      const button = $('downloadBtn');
-      button.disabled = true;
       setFileStatus(`正在下载 ${remote} …`);
       try {
         const response = await fetch(`/download?sessionId=${encodeURIComponent(sessionId)}&path=${encodeURIComponent(remote)}`);
@@ -319,28 +670,660 @@
         setFileStatus(`下载成功：${name}（${fmtBytes(blob.size)}）`, 'ok');
       } catch (err) {
         setFileStatus(err.message, 'err');
-      } finally {
-        button.disabled = false;
       }
     }
-    function screenKey(key) {
-      if (!send({ type: 'input', data: '\x01' + key })) {
-        showToast('终端未连接', 'err');
-        return;
+    function setTreeStatus(text, kind = '') {
+      const el = $('treeStatus');
+      el.textContent = text;
+      el.className = 'hint ' + kind;
+    }
+    async function postJson(url, body) {
+      const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+      return data;
+    }
+    function treeItem(entry, depth) {
+      const item = document.createElement('div');
+      const row = document.createElement('div');
+      row.className = 'tree-row';
+      row.style.paddingLeft = `${depth * 12}px`;
+      const toggle = document.createElement('button');
+      toggle.className = 'tree-toggle';
+      toggle.textContent = entry.type === 'dir' ? '▸' : '';
+      toggle.disabled = entry.type !== 'dir';
+      const name = document.createElement('button');
+      name.className = 'tree-name';
+      name.textContent = entry.name + (entry.type === 'dir' ? '/' : '');
+      name.title = entry.path;
+      const size = document.createElement('span');
+      size.className = 'tree-size';
+      size.textContent = entry.type === 'dir' ? '' : fmtBytes(entry.size || 0);
+      const edit = document.createElement('button');
+      edit.className = 'mini';
+      edit.textContent = '编辑';
+      edit.hidden = entry.type === 'dir';
+      edit.addEventListener('click', () => openEditor(entry.path));
+      const download = document.createElement('button');
+      download.className = 'mini';
+      download.textContent = '下载';
+      download.hidden = entry.type === 'dir';
+      download.addEventListener('click', () => downloadFile(entry.path));
+      const remove = document.createElement('button');
+      remove.className = 'mini';
+      remove.textContent = '删除';
+      remove.addEventListener('click', () => removeEntry(entry));
+      row.append(toggle, name, size, download, edit, remove);
+      item.append(row);
+      if (entry.type === 'dir') {
+        const children = document.createElement('div');
+        item.append(children);
+        const toggleDir = async () => {
+          if (!children.dataset.loaded) {
+            children.dataset.loaded = '1';
+            toggle.textContent = '▾';
+            children.innerHTML = '<div class=tree-loading>加载中…</div>';
+            try {
+              await renderTree(entry.path, children, depth + 1);
+            } catch (err) {
+              delete children.dataset.loaded;
+              toggle.textContent = '▸';
+              const error = document.createElement('div');
+              error.className = 'tree-empty';
+              error.textContent = err.message;
+              children.replaceChildren(error);
+            }
+          } else {
+            children.hidden = !children.hidden;
+            toggle.textContent = children.hidden ? '▸' : '▾';
+          }
+        };
+        toggle.addEventListener('click', toggleDir);
+        name.addEventListener('click', toggleDir);
+      } else {
+        name.addEventListener('click', () => openEditor(entry.path));
       }
-      term.focus();
+      return item;
+    }
+    async function renderTree(dir, container, depth) {
+      const response = await fetch(`/files?sessionId=${encodeURIComponent(sessionId)}&path=${encodeURIComponent(dir)}`, { cache: 'no-store' });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+      const entries = data.entries.slice().sort((a, b) =>
+        (a.type === 'dir' ? 0 : 1) - (b.type === 'dir' ? 0 : 1) || a.name.localeCompare(b.name));
+      container.replaceChildren(...entries.map((entry) => treeItem(entry, depth)));
+      if (!entries.length) {
+        const empty = document.createElement('div');
+        empty.className = 'tree-empty';
+        empty.textContent = '空目录';
+        container.append(empty);
+      }
+    }
+    async function loadTree() {
+      if (!sessionId) return setTreeStatus('请先连接服务器', 'err');
+      const root = $('treePath').value.trim() || '/';
+      $('treePath').value = root;
+      $('tree').innerHTML = '<div class=tree-loading>加载中…</div>';
+      setTreeStatus('加载中…');
+      try {
+        await renderTree(root, $('tree'), 0);
+        setTreeStatus(`已加载 ${root}`);
+      } catch (err) {
+        $('tree').innerHTML = '';
+        setTreeStatus(`加载失败：${err.message}`, 'err');
+      }
+    }
+    async function createEntry(kind) {
+      if (!sessionId) return setTreeStatus('请先连接服务器', 'err');
+      const name = prompt(kind === 'dir' ? '新文件夹名称' : '新文件名称');
+      if (!name || !name.trim()) return;
+      const root = $('treePath').value.trim() || '/';
+      const target = `${root === '/' ? '' : root.replace(/\/+$/, '')}/${name.trim()}`;
+      try {
+        await postJson(kind === 'dir' ? '/mkdir' : '/file', kind === 'dir'
+          ? { sessionId, path: target } : { sessionId, path: target, content: '', create: true });
+        showToast(kind === 'dir' ? '文件夹已创建' : '文件已创建', 'ok');
+        await loadTree();
+      } catch (err) {
+        setTreeStatus(`创建失败：${err.message}`, 'err');
+      }
+    }
+    async function removeEntry(entry) {
+      if (!confirm(`确定删除“${entry.name}”吗？${entry.type === 'dir' ? '文件夹内的内容也会被删除。' : ''}`)) return;
+      try {
+        await postJson('/delete', { sessionId, path: entry.path });
+        showToast('已删除', 'ok');
+        await loadTree();
+      } catch (err) {
+        setTreeStatus(`删除失败：${err.message}`, 'err');
+      }
+    }
+    async function openEditor(remote) {
+      if (!sessionId) return showToast('请先连接服务器', 'err');
+      editorPath = remote;
+      editorReady = false;
+      $('editorTitle').textContent = remote;
+      $('editorText').value = '';
+      $('editorStatus').className = 'hint';
+      $('editorStatus').textContent = '读取中…';
+      $('editorSave').disabled = true;
+      $('editor').classList.add('show');
+      try {
+        const response = await fetch(`/file?sessionId=${encodeURIComponent(sessionId)}&path=${encodeURIComponent(remote)}`, { cache: 'no-store' });
+        if (!response.ok) {
+          const data = await response.json().catch(() => ({}));
+          throw new Error(data.error || `读取失败（HTTP ${response.status}）`);
+        }
+        $('editorText').value = await response.text();
+        editorReady = true;
+        $('editorSave').disabled = false;
+        $('editorStatus').textContent = '可直接修改并保存（最大 512 KB）';
+      } catch (err) {
+        $('editorStatus').className = 'hint err';
+        $('editorStatus').textContent = err.message;
+      }
+    }
+    async function saveEditor() {
+      if (!editorPath || !editorReady) return;
+      const button = $('editorSave');
+      button.disabled = true;
+      $('editorStatus').className = 'hint';
+      $('editorStatus').textContent = '保存中…';
+      try {
+        await postJson('/file', { sessionId, path: editorPath, content: $('editorText').value });
+        $('editorStatus').textContent = '保存成功';
+        showToast('文件已保存', 'ok');
+      } catch (err) {
+        $('editorStatus').className = 'hint err';
+        $('editorStatus').textContent = err.message;
+      } finally {
+        button.disabled = !editorReady;
+      }
+    }
+    function closeEditor() {
+      $('editor').classList.remove('show');
+      editorPath = '';
+      editorReady = false;
+    }
+    function savePanePrefs() {
+      localStorage.setItem(PANE_KEY, JSON.stringify({
+        fileWidth: Number.parseInt($('filePane').style.width, 10) || 440,
+        monitorWidth: Number.parseInt($('monitorPane').style.width, 10) || 320,
+        fileHidden: $('filePane').classList.contains('hidden'),
+        monitorHidden: $('monitorPane').classList.contains('hidden'),
+      }));
+    }
+    function setPaneVisible(name, visible, persist = true) {
+      $(name + 'Pane').classList.toggle('hidden', !visible);
+      $(name + 'Resizer').classList.toggle('hidden', !visible);
+      $(name + 'Toggle').classList.toggle('active', visible);
+      $(name + 'Toggle').setAttribute('aria-pressed', String(visible));
+      if (persist) savePanePrefs();
+      if (visible && name === 'monitor') { renderBars(); drawCharts(); }
+      scheduleFit();
+    }
+    function togglePane(name) {
+      setPaneVisible(name, $(name + 'Pane').classList.contains('hidden'));
+    }
+    function applyPanePrefs() {
+      try {
+        const prefs = JSON.parse(localStorage.getItem(PANE_KEY) || '{}');
+        const clamp = (width) => `${Math.round(Math.max(240, Math.min(window.innerWidth * 0.7, Number(width) || 0)))}px`;
+        if (prefs.fileWidth) $('filePane').style.width = clamp(prefs.fileWidth);
+        if (prefs.monitorWidth) $('monitorPane').style.width = clamp(prefs.monitorWidth);
+        setPaneVisible('file', !prefs.fileHidden, false);
+        setPaneVisible('monitor', !prefs.monitorHidden, false);
+      } catch (_) { }
+    }
+    function maxPaneWidth(pane) {
+      const mainWidth = document.querySelector('main').getBoundingClientRect().width;
+      const other = pane === $('filePane') ? $('monitorPane') : $('filePane');
+      const otherWidth = other.classList.contains('hidden') ? 0 : other.getBoundingClientRect().width;
+      return Math.max(240, Math.min(window.innerWidth * 0.7, mainWidth - otherWidth - 300));
+    }
+    function initResizer(resizer, pane, direction, defaultWidth) {
+      resizer.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return;
+        event.preventDefault();
+        const startX = event.clientX;
+        const startWidth = pane.getBoundingClientRect().width;
+        let stopped = false;
+        resizer.classList.add('dragging');
+        document.body.classList.add('resizing');
+        const move = (moveEvent) => {
+          const width = Math.max(240, Math.min(maxPaneWidth(pane), startWidth + (moveEvent.clientX - startX) * direction));
+          pane.style.width = `${Math.round(width)}px`;
+          scheduleFit();
+        };
+        const stop = () => {
+          if (stopped) return;
+          stopped = true;
+          resizer.classList.remove('dragging');
+          document.body.classList.remove('resizing');
+          window.removeEventListener('pointermove', move);
+          window.removeEventListener('pointerup', stop);
+          window.removeEventListener('pointercancel', stop);
+          savePanePrefs();
+          scheduleFit();
+        };
+        window.addEventListener('pointermove', move);
+        window.addEventListener('pointerup', stop);
+        window.addEventListener('pointercancel', stop);
+      });
+      resizer.addEventListener('dblclick', () => {
+        pane.style.width = `${defaultWidth}px`;
+        savePanePrefs();
+        scheduleFit();
+      });
+    }
+    function hostPort(value) { return Number(value) || 22; }
+    function hostKey(entry) { return `${entry.username || ''}@${entry.host}:${hostPort(entry.port)}`; }
+    function readHosts() {
+      try {
+        const list = JSON.parse(localStorage.getItem(HOSTS_KEY) || '[]');
+        return Array.isArray(list)
+          ? list.filter((entry) => entry && entry.host).map((entry) => ({
+            host: String(entry.host), port: hostPort(entry.port), username: String(entry.username || ''),
+          }))
+          : [];
+      } catch (_) { return []; }
+    }
+    function writeHosts(hosts) {
+      localStorage.setItem(HOSTS_KEY, JSON.stringify(hosts.slice(0, 30)));
+    }
+    function renderSavedHosts(selected = '') {
+      const select = $('savedHosts');
+      const hosts = readHosts();
+      select.replaceChildren();
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = hosts.length ? '选择已保存主机…' : '暂无已保存主机';
+      select.append(placeholder);
+      hosts.forEach((entry) => {
+        const option = document.createElement('option');
+        option.value = hostKey(entry);
+        option.textContent = hostKey(entry);
+        select.append(option);
+      });
+      if (selected) select.value = selected;
+    }
+    function rememberHost(host, port, username) {
+      const entry = { host: String(host), port: hostPort(port), username: String(username) };
+      const key = hostKey(entry);
+      const hosts = readHosts().filter((saved) => hostKey(saved) !== key);
+      hosts.unshift(entry);
+      writeHosts(hosts);
+      renderSavedHosts(key);
+      localStorage.setItem('webssh.host', entry.host);
+      localStorage.setItem('webssh.port', String(entry.port));
+      localStorage.setItem('webssh.username', entry.username);
+    }
+    function applySavedHost(key, focusPassword = true) {
+      const entry = readHosts().find((saved) => hostKey(saved) === key);
+      if (!entry) return;
+      $('host').value = entry.host;
+      $('port').value = String(entry.port);
+      $('username').value = entry.username;
+      $('password').value = '';
+      if (focusPassword) $('password').focus();
+    }
+    function initLoginMemory() {
+      renderSavedHosts();
+      const lastHost = localStorage.getItem('webssh.host');
+      const hosts = readHosts();
+      if (lastHost) {
+        $('host').value = lastHost;
+        $('port').value = localStorage.getItem('webssh.port') || '22';
+        $('username').value = localStorage.getItem('webssh.username') || '';
+        const match = hosts.find((entry) => hostKey(entry) === hostKey({
+          host: lastHost, port: $('port').value, username: $('username').value,
+        }));
+        if (match) $('savedHosts').value = hostKey(match);
+      } else if (hosts.length) {
+        applySavedHost(hostKey(hosts[0]), false);
+      }
+    }
+    function closePower() {
+      if (powerTimer) clearInterval(powerTimer);
+      powerTimer = null;
+      powerBusy = false;
+      $('power').classList.remove('show');
+      $('powerCancel').disabled = false;
+    }
+    function openPower() {
+      if (!sessionId) return showToast('请先连接服务器', 'err');
+      closePower();
+      $('power').classList.add('show');
+      $('powerCancel').disabled = false;
+      $('powerCountdown').className = 'power-countdown';
+      $('powerCountdown').textContent = '冷静期 3 秒…';
+      $('powerShutdown').disabled = true;
+      $('powerReboot').disabled = true;
+      let left = 3;
+      const tick = () => {
+        if (left > 0) {
+          $('powerCountdown').textContent = `冷静期 ${left} 秒…`;
+          left -= 1;
+          return;
+        }
+        if (powerTimer) clearInterval(powerTimer);
+        powerTimer = null;
+        $('powerCountdown').textContent = '请选择关机或重启';
+        $('powerShutdown').disabled = false;
+        $('powerReboot').disabled = false;
+      };
+      tick();
+      powerTimer = setInterval(tick, 1000);
+    }
+    async function requestPower(action) {
+      if (powerBusy || !sessionId) return;
+      powerBusy = true;
+      const label = action === 'reboot' ? '重启' : '关机';
+      $('powerCountdown').className = 'power-countdown';
+      $('powerCountdown').textContent = `正在发送${label}指令…`;
+      $('powerShutdown').disabled = true;
+      $('powerReboot').disabled = true;
+      $('powerCancel').disabled = true;
+      try {
+        await postJson('/power', { sessionId, action });
+        term.write(`\r\n\x1b[33m[${label}指令已发送]\x1b[0m\r\n`);
+        closePower();
+        showToast(`${label}指令已发送，服务器即将${label}`, 'ok');
+      } catch (err) {
+        $('powerCountdown').className = 'power-countdown err';
+        $('powerCountdown').textContent = `操作失败：${err.message}`;
+        $('powerShutdown').disabled = false;
+        $('powerReboot').disabled = false;
+        $('powerCancel').disabled = false;
+        powerBusy = false;
+      }
     }
 
-    term.onData((data) => send({ type: 'input', data }));
-    term.onResize(({ cols, rows }) => send({ type: 'resize', cols, rows }));
-    window.addEventListener('resize', () => { fitTerminal(); renderBars(); drawChart(); });
-    $('historyChart').addEventListener('pointermove', chartHover);
-    $('historyChart').addEventListener('pointerleave', () => {
-      hoverIndex = -1;
-      $('chartTip').classList.remove('show');
-      drawChart();
+    const COMMON_COMMANDS = [
+      { cmd: 'ls', desc: '列出目录内容' }, { cmd: 'cd', desc: '切换目录' }, { cmd: 'pwd', desc: '显示当前目录' },
+      { cmd: 'tail', desc: '查看文件末尾' }, { cmd: 'grep', desc: '搜索文本' }, { cmd: 'cat', desc: '查看文件内容' },
+      { cmd: 'less', desc: '分页查看文件' }, { cmd: 'head', desc: '查看文件开头' }, { cmd: 'cp', desc: '复制文件/目录' },
+      { cmd: 'mv', desc: '移动或重命名' }, { cmd: 'rm', desc: '删除文件/目录' }, { cmd: 'mkdir', desc: '新建目录' },
+      { cmd: 'rmdir', desc: '删除空目录' }, { cmd: 'touch', desc: '新建空文件' }, { cmd: 'find', desc: '查找文件' },
+      { cmd: 'locate', desc: '快速定位文件' }, { cmd: 'chmod', desc: '修改权限' }, { cmd: 'chown', desc: '修改所有者' },
+      { cmd: 'chgrp', desc: '修改所属组' }, { cmd: 'stat', desc: '查看文件状态' }, { cmd: 'file', desc: '识别文件类型' },
+      { cmd: 'wc', desc: '统计行数/字数' }, { cmd: 'sort', desc: '排序文本行' }, { cmd: 'uniq', desc: '去除重复行' },
+      { cmd: 'cut', desc: '按列截取文本' }, { cmd: 'sed', desc: '流式编辑文本' }, { cmd: 'awk', desc: '文本处理语言' },
+      { cmd: 'xargs', desc: '把输入转为参数' }, { cmd: 'tee', desc: '同时输出到文件和终端' }, { cmd: 'diff', desc: '比较文件差异' },
+      { cmd: 'ln', desc: '创建链接' }, { cmd: 'ps', desc: '查看进程' }, { cmd: 'top', desc: '实时进程监控' },
+      { cmd: 'htop', desc: '交互式进程监控' }, { cmd: 'kill', desc: '结束进程' }, { cmd: 'pkill', desc: '按名称结束进程' },
+      { cmd: 'df', desc: '查看磁盘空间' }, { cmd: 'du', desc: '统计目录大小' }, { cmd: 'free', desc: '查看内存使用' },
+      { cmd: 'systemctl', desc: '管理 systemd 服务' }, { cmd: 'service', desc: '管理系统服务' }, { cmd: 'journalctl', desc: '查看系统日志' },
+      { cmd: 'apt', desc: '软件包管理' }, { cmd: 'apt-get', desc: '软件包管理（经典）' }, { cmd: 'dpkg', desc: '管理 deb 包' },
+      { cmd: 'snap', desc: '管理 snap 包' }, { cmd: 'docker', desc: '容器管理' }, { cmd: 'git', desc: '版本控制' },
+      { cmd: 'ssh', desc: '远程登录' }, { cmd: 'scp', desc: '远程复制文件' }, { cmd: 'sftp', desc: 'SFTP 文件传输' },
+      { cmd: 'rsync', desc: '增量同步文件' }, { cmd: 'tar', desc: '打包/解包' }, { cmd: 'gzip', desc: 'gzip 压缩' },
+      { cmd: 'zip', desc: '创建 zip 压缩包' }, { cmd: 'unzip', desc: '解压 zip' }, { cmd: 'curl', desc: '发送 HTTP 请求' },
+      { cmd: 'wget', desc: '下载文件' }, { cmd: 'nano', desc: '简单文本编辑器' }, { cmd: 'vim', desc: '文本编辑器' },
+      { cmd: 'vi', desc: '经典文本编辑器' }, { cmd: 'ip', desc: '网络接口/路由' }, { cmd: 'ss', desc: '查看端口连接' },
+      { cmd: 'netstat', desc: '查看网络连接' }, { cmd: 'ping', desc: '测试网络连通' }, { cmd: 'traceroute', desc: '追踪网络路由' },
+      { cmd: 'dig', desc: 'DNS 查询' }, { cmd: 'nslookup', desc: 'DNS 查询（交互）' }, { cmd: 'hostname', desc: '查看/设置主机名' },
+      { cmd: 'uname', desc: '查看内核/系统信息' }, { cmd: 'uptime', desc: '查看运行时间/负载' }, { cmd: 'date', desc: '显示日期时间' },
+      { cmd: 'whoami', desc: '显示当前用户' }, { cmd: 'id', desc: '显示用户与组 ID' }, { cmd: 'who', desc: '查看登录用户' },
+      { cmd: 'w', desc: '查看登录用户与负载' }, { cmd: 'env', desc: '查看环境变量' }, { cmd: 'export', desc: '设置环境变量' },
+      { cmd: 'history', desc: '查看命令历史' }, { cmd: 'which', desc: '查找命令路径' }, { cmd: 'whereis', desc: '查找程序/手册位置' },
+      { cmd: 'mount', desc: '挂载文件系统' }, { cmd: 'umount', desc: '卸载文件系统' }, { cmd: 'lsblk', desc: '列出块设备' },
+      { cmd: 'fdisk', desc: '磁盘分区工具' }, { cmd: 'blkid', desc: '查看块设备 UUID' }, { cmd: 'lsof', desc: '查看进程打开的文件' },
+      { cmd: 'crontab', desc: '管理定时任务' }, { cmd: 'useradd', desc: '新建用户' }, { cmd: 'usermod', desc: '修改用户' },
+      { cmd: 'passwd', desc: '修改密码' }, { cmd: 'su', desc: '切换用户' }, { cmd: 'sudo', desc: '以其他用户执行' },
+      { cmd: 'tmux', desc: '终端复用器' }, { cmd: 'screen', desc: '终端会话管理' }, { cmd: 'make', desc: '构建项目' },
+      { cmd: 'gcc', desc: 'C 编译器' }, { cmd: 'python3', desc: 'Python 3' }, { cmd: 'pip3', desc: 'Python 包管理' },
+      { cmd: 'node', desc: 'Node.js' }, { cmd: 'npm', desc: 'Node 包管理' }, { cmd: 'java', desc: 'Java 运行时' },
+      { cmd: 'dmesg', desc: '查看内核日志' }, { cmd: 'lscpu', desc: '查看 CPU 信息' }, { cmd: 'lsmem', desc: '查看内存布局' },
+      { cmd: 'nginx', desc: 'Nginx 服务' }, { cmd: 'ufw', desc: '简易防火墙' }, { cmd: 'iptables', desc: '防火墙规则' },
+      { cmd: 'certbot', desc: '申请 TLS 证书' }, { cmd: 'pm2', desc: 'Node 进程管理' }, { cmd: 'kubectl', desc: 'Kubernetes 客户端' },
+      { cmd: 'helm', desc: 'Kubernetes 包管理' }, { cmd: 'jq', desc: '处理 JSON' }, { cmd: 'watch', desc: '定时重复执行命令' },
+      { cmd: 'openssl', desc: '加密与证书工具' }, { cmd: 'ssh-keygen', desc: '生成 SSH 密钥' }, { cmd: 'supervisorctl', desc: '管理 supervisor 进程' },
+    ];
+    const SUBCOMMANDS = {
+      docker: [['ps', '查看运行中的容器'], ['ps -a', '查看所有容器'], ['images', '列出镜像'], ['run -it', '交互式运行容器'], ['exec -it', '进入运行中的容器'], ['logs -f', '实时查看日志'], ['build -t', '构建镜像'], ['compose up -d', '后台启动 compose'], ['compose down', '停止并移除 compose'], ['system prune -f', '清理无用资源']],
+      git: [['status', '查看工作区状态'], ['pull', '拉取远程更新'], ['push', '推送到远程'], ['fetch', '获取远程引用'], ['log --oneline', '简洁提交日志'], ['add -A', '暂存全部修改'], ['commit -m', '提交修改'], ['checkout -b', '创建并切换分支'], ['switch', '切换分支'], ['diff', '查看差异'], ['stash', '暂存当前修改']],
+      systemctl: [['status', '查看服务状态'], ['restart', '重启服务'], ['start', '启动服务'], ['stop', '停止服务'], ['reload', '重新加载配置'], ['enable', '设置开机自启'], ['disable', '取消开机自启'], ['is-active', '检查是否运行'], ['list-units', '列出运行单元'], ['daemon-reload', '重载 systemd 配置']],
+      apt: [['update', '更新软件源'], ['upgrade', '升级已安装软件'], ['install', '安装软件'], ['remove', '卸载软件'], ['purge', '卸载并删除配置'], ['search', '搜索软件包'], ['list --installed', '查看已安装软件'], ['autoremove', '清理无用依赖']],
+      journalctl: [['-u', '查看指定服务日志'], ['-f', '实时跟踪日志'], ['--since today', '查看今天的日志'], ['--since "1 hour ago"', '查看最近一小时'], ['-p err', '只看错误级别'], ['--no-pager', '不使用分页器']],
+      df: [['-h', '以易读单位显示'], ['-i', '查看 inode 使用'], ['-T', '显示文件系统类型']],
+      du: [['-sh', '统计目录总大小'], ['-h --max-depth=1', '按一级目录统计'], ['-ah', '包含文件逐项显示']],
+      ps: [['aux', '显示所有进程'], ['-ef', '显示完整进程信息'], ['-eo pid,cmd', '自定义输出列']],
+      ls: [['-la', '显示隐藏文件和详情'], ['-lh', '易读大小'], ['-lah', '详情 + 易读大小'], ['-R', '递归列出'], ['-lt', '按修改时间排序']],
+      grep: [['-rn', '递归搜索并显示行号'], ['-i', '忽略大小写'], ['-v', '反向匹配'], ['-E', '使用扩展正则']],
+      find: [['. -name', '按名称查找'], ['-type f', '只查找文件'], ['-type d', '只查找目录'], ['-mtime -1', '最近一天修改'], ['-delete', '删除匹配项']],
+      tar: [['-czf', '创建 gzip 压缩包'], ['-xzf', '解压 gzip 压缩包'], ['-tzf', '查看压缩包内容'], ['-cjf', '创建 bzip2 压缩包'], ['-xjf', '解压 bzip2 压缩包']],
+      ssh: [['-p', '指定端口'], ['-i', '指定私钥'], ['-L', '本地端口转发'], ['-R', '远程端口转发'], ['-v', '调试连接']],
+      scp: [['-r', '递归复制目录'], ['-P', '指定端口'], ['-i', '指定私钥']],
+      curl: [['-I', '只获取响应头'], ['-L', '跟随重定向'], ['-o', '保存到文件'], ['-X POST', '发送 POST'], ['-H', '添加请求头'], ['-d', '发送请求体']],
+      ip: [['addr', '查看 IP 地址'], ['link', '查看网卡'], ['route', '查看路由'], ['-br a', '简洁查看地址']],
+      ss: [['-tlnp', '查看监听中的 TCP 端口'], ['-ulnp', '查看监听中的 UDP 端口'], ['-s', '查看连接统计']],
+      chmod: [['+x', '添加执行权限'], ['755', '目录常用权限'], ['644', '文件常用权限'], ['-R', '递归修改']],
+      kill: [['-9', '强制结束'], ['-15', '正常终止']],
+      mount: [['-t', '指定文件系统类型'], ['-o', '指定挂载选项']],
+      nginx: [['-t', '检查配置'], ['-s reload', '平滑重载配置'], ['-s stop', '停止服务']],
+      ufw: [['status', '查看防火墙状态'], ['allow', '允许端口/服务'], ['deny', '拒绝端口/服务'], ['enable', '启用防火墙'], ['disable', '停用防火墙']],
+      pm2: [['list', '查看进程列表'], ['start', '启动应用'], ['stop', '停止应用'], ['restart', '重启应用'], ['logs', '查看日志'], ['save', '保存进程列表']],
+      kubectl: [['get pods', '查看 Pod'], ['get svc', '查看 Service'], ['get nodes', '查看节点'], ['logs -f', '跟踪日志'], ['describe', '查看资源详情'], ['apply -f', '应用 YAML'], ['exec -it', '进入容器']],
+      helm: [['list', '查看已安装 Chart'], ['install', '安装 Chart'], ['upgrade', '升级 Chart'], ['uninstall', '卸载 Chart']],
+      supervisorctl: [['status', '查看进程状态'], ['restart', '重启进程'], ['start', '启动进程'], ['stop', '停止进程'], ['reread', '重新读取配置']],
+      openssl: [['x509', '处理证书'], ['req', '生成证书请求'], ['s_client', '测试 TLS 连接'], ['dgst', '计算摘要']],
+      'ssh-keygen': [['-t ed25519', '生成 Ed25519 密钥'], ['-t rsa -b 4096', '生成 RSA 密钥'], ['-R', '从 known_hosts 删除']],
+      iptables: [['-L', '列出规则'], ['-A', '追加规则'], ['-D', '删除规则'], ['-F', '清空规则']],
+    };
+    const FLAGS = {
+      ls: [['-la', '显示隐藏文件和详情'], ['-lh', '易读大小'], ['-R', '递归列出']],
+      rm: [['-rf', '递归强制删除'], ['-i', '删除前确认']],
+      cp: [['-r', '递归复制'], ['-a', '保留属性复制']],
+      mv: [['-i', '覆盖前确认'], ['-n', '不覆盖已有文件']],
+      tar: [['-czf', '创建 gzip 压缩包'], ['-xzf', '解压 gzip 压缩包'], ['-tzf', '查看内容']],
+      ssh: [['-p', '指定端口'], ['-i', '指定私钥'], ['-v', '调试连接']],
+      curl: [['-I', '只获取响应头'], ['-L', '跟随重定向'], ['-o', '保存到文件']],
+      grep: [['-rn', '递归搜索'], ['-i', '忽略大小写'], ['-v', '反向匹配']],
+      chmod: [['-R', '递归修改'], ['-v', '显示处理过程']],
+      chown: [['-R', '递归修改']],
+    };
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+    }
+    function highlightPreview(fragment) {
+      const tokens = fragment.match(/\s+|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\$\{[^}]*\}|\$[A-Za-z_]\w*|\S+/g) || [];
+      let seenCommand = false;
+      return tokens.map((token) => {
+        if (/^\s+$/.test(token)) return escapeHtml(token);
+        let kind = '';
+        if (/^["']/.test(token)) kind = 'tok-str';
+        else if (/^\$/.test(token)) kind = 'tok-var';
+        else if (!seenCommand) { kind = 'tok-cmd'; seenCommand = true; }
+        else if (/^-/.test(token)) kind = 'tok-flag';
+        else if (token.includes('/')) kind = 'tok-path';
+        return kind ? `<span class="${kind}">${escapeHtml(token)}</span>` : escapeHtml(token);
+      }).join('');
+    }
+    function highlightMatch(label, prefix, index) {
+      if (!prefix) return escapeHtml(label);
+      return `${escapeHtml(label.slice(0, index))}<mark>${escapeHtml(label.slice(index, index + prefix.length))}</mark>${escapeHtml(label.slice(index + prefix.length))}`;
+    }
+    const WRAPPERS = new Set(['sudo', 'doas', 'time', 'nohup', 'command', 'exec', 'env', 'watch', 'nice', 'ionice']);
+    const QUICK_COMMANDS = [
+      { cmd: 'ls -la', desc: '列出目录详情' }, { cmd: 'tail -f ', desc: '实时查看日志文件' },
+      { cmd: 'grep -rn ', desc: '递归搜索文本' }, { cmd: 'systemctl status ', desc: '查看服务状态' },
+      { cmd: 'docker ps', desc: '查看运行中的容器' }, { cmd: 'git status', desc: '查看 Git 状态' },
+      { cmd: 'df -h', desc: '查看磁盘空间' }, { cmd: 'htop', desc: '实时进程监控' },
+    ];
+    function parseCommandLine(fragment) {
+      const segment = fragment.trim().split(/\s*(?:&&|\|\||[|;])\s*/).pop() || '';
+      const trailing = /\s$/.test(segment);
+      const trimmed = segment.trim();
+      if (!trimmed) return null;
+      const tokens = trimmed.split(/\s+/);
+      let index = 0;
+      while (index < tokens.length - 1) {
+        const token = tokens[index];
+        if (!WRAPPERS.has(token) && !/^[A-Za-z_]\w*=/.test(token)) break;
+        index += 1;
+        while (index < tokens.length - 1 && tokens[index].startsWith('-')) {
+          const option = tokens[index];
+          index += 1;
+          if (/^-[ugpCrTU]$/.test(option) && index < tokens.length - 1) index += 1;
+        }
+      }
+      const base = tokens[index];
+      if (!base) return null;
+      if (tokens.length - index === 1 && !trailing) return { mode: 'command', base, prefix: base };
+      return { mode: 'sub', base, prefix: trailing ? '' : tokens[tokens.length - 1] };
+    }
+    function commandEntries(state) {
+      if (state.mode === 'command') {
+        const prefix = state.prefix.toLowerCase();
+        return COMMON_COMMANDS
+          .map((entry) => ({ ...entry, starts: entry.cmd.toLowerCase().startsWith(prefix) }))
+          .filter((entry) => entry.starts || (prefix.length >= 2 && entry.cmd.toLowerCase().includes(prefix)))
+          .sort((a, b) => Number(b.starts) - Number(a.starts) || a.cmd.localeCompare(b.cmd))
+          .slice(0, 10)
+          .map((entry) => ({
+            label: entry.cmd, prefix: state.prefix, matchIndex: 0,
+            insert: entry.cmd.slice(state.prefix.length) + ' ', desc: entry.desc,
+          }));
+      }
+      const prefix = state.prefix.toLowerCase();
+      const source = prefix.startsWith('-') ? (FLAGS[state.base] || []) : (SUBCOMMANDS[state.base] || []);
+      return source.filter(([text]) => text.toLowerCase().startsWith(prefix)).slice(0, 10).map(([text, desc]) => ({
+        label: `${state.base} ${text}`, prefix: state.prefix, matchIndex: state.base.length + 1,
+        insert: text.slice(state.prefix.length) + ' ', desc,
+      }));
+    }
+    function currentCommandFragment() {
+      const active = term.buffer.active;
+      if (active.type !== 'normal') return null;
+      let rowIndex = active.baseY + active.cursorY;
+      let line = active.getLine(rowIndex);
+      if (!line) {
+        rowIndex = active.cursorY;
+        line = active.getLine(rowIndex);
+      }
+      if (!line) return null;
+      if (line.translateToString(true, active.cursorX).trim()) return null;
+      let raw = line.translateToString(true, 0, active.cursorX);
+      while (rowIndex > 0) {
+        const current = active.getLine(rowIndex);
+        if (!current || !current.isWrapped) break;
+        rowIndex -= 1;
+        const previous = active.getLine(rowIndex);
+        if (!previous) break;
+        raw = previous.translateToString(true) + raw;
+      }
+      const match = raw.match(/.*(?:[$#%❯])\s+(.*)$/s);
+      return match ? match[1] : null;
+    }
+    function renderHints(fragment, entries, mode) {
+      const preview = $('cmdPreview');
+      preview.classList.toggle('placeholder', mode !== 'edit');
+      if (mode === 'idle') preview.textContent = '输入命令时显示高亮预览';
+      else if (mode === 'blocked') preview.textContent = '全屏程序或非命令行输入中';
+      else preview.innerHTML = highlightPreview(fragment);
+      const list = $('cmdList');
+      list.replaceChildren();
+      hintEntries = entries;
+      if (!entries.length) {
+        const empty = document.createElement('span');
+        empty.className = 'cmd-empty';
+        empty.textContent = mode === 'blocked'
+          ? '按 Tab 使用远程 shell 补全'
+          : mode === 'idle' ? '输入命令后显示常用命令和参数提示'
+            : '没有匹配的提示，可继续输入或按 Tab 使用 shell 补全';
+        list.append(empty);
+      } else {
+        entries.forEach((entry, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'cmd-item';
+          button.dataset.index = String(index);
+          const label = document.createElement('span');
+          label.innerHTML = highlightMatch(entry.label, entry.prefix, entry.matchIndex);
+          const desc = document.createElement('small');
+          desc.textContent = entry.desc;
+          button.append(label, desc);
+          list.append(button);
+        });
+      }
+      if (mode === 'edit') requestAnimationFrame(() => { preview.scrollLeft = preview.scrollWidth; });
+    }
+    function updateHints() {
+      const fragment = currentCommandFragment();
+      let mode = 'edit', entries = [];
+      if (fragment === null) {
+        mode = 'blocked';
+      } else if (!fragment.trim()) {
+        mode = 'idle';
+        entries = QUICK_COMMANDS.map((entry) => ({
+          label: entry.cmd.trim(), prefix: '', matchIndex: 0,
+          insert: entry.cmd.endsWith(' ') ? entry.cmd : `${entry.cmd} `, desc: entry.desc,
+        }));
+      } else {
+        const state = parseCommandLine(fragment);
+        entries = state ? commandEntries(state) : [];
+      }
+      const signature = `${mode}\u0000${fragment || ''}\u0000${entries.map((entry) => entry.label).join('|')}`;
+      if (signature === hintSignature) return;
+      hintSignature = signature;
+      renderHints(fragment || '', entries, mode);
+    }
+    function scheduleHints() {
+      if (hintTimer) return;
+      hintTimer = setTimeout(() => {
+        hintTimer = null;
+        updateHints();
+      }, 120);
+    }
+    function hideHints() {
+      clearTimeout(hintTimer);
+      hintTimer = null;
+      hintSignature = '';
+      hintEntries = [];
+      renderHints('', [], 'blocked');
+    }
+    function applyPreviewPref() {
+      $('cmdPreviewRow').hidden = !previewEnabled;
+      $('cmdPreviewToggle').classList.toggle('active', previewEnabled);
+      $('cmdPreviewToggle').setAttribute('aria-pressed', String(previewEnabled));
+      $('cmdPreviewToggle').title = previewEnabled ? '隐藏命令预览' : '显示命令预览';
+      scheduleFit();
+    }
+    $('cmdList').addEventListener('pointerdown', (event) => {
+      const button = event.target.closest('.cmd-item');
+      if (!button) return;
+      event.preventDefault();
+      const entry = hintEntries[Number(button.dataset.index)];
+      if (entry && send({ type: 'input', data: entry.insert })) {
+        hintSignature = '';
+        scheduleHints();
+        term.focus();
+      }
     });
-    if (window.ResizeObserver) new ResizeObserver(() => fitTerminal()).observe($('terminal'));
+    $('cmdPreviewToggle').addEventListener('click', () => {
+      previewEnabled = !previewEnabled;
+      localStorage.setItem(PREVIEW_KEY, previewEnabled ? '1' : '0');
+      applyPreviewPref();
+    });
+
+    if (typeof term.onWriteParsed === 'function') term.onWriteParsed(scheduleHints);
+    term.onData((data) => {
+      send({ type: 'input', data });
+      scheduleHints();
+    });
+    term.onResize(({ cols, rows }) => send({ type: 'resize', cols, rows }));
+    window.addEventListener('resize', () => { scheduleFit(); renderBars(); drawCharts(); scheduleHints(); });
+    Object.keys(CHARTS).forEach((name) => {
+      const canvas = $(CHARTS[name].canvas);
+      canvas.addEventListener('pointermove', (event) => chartHover(name, event));
+      canvas.addEventListener('pointerleave', () => {
+        hoverIndex[name] = -1;
+        hideTip(name);
+        drawChart(name);
+      });
+    });
+    if (window.ResizeObserver) new ResizeObserver(() => scheduleFit()).observe($('terminal'));
     $('connectForm').addEventListener('submit', async (event) => {
       event.preventDefault();
       const host = $('host').value.trim();
@@ -359,8 +1342,7 @@
         const data = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(data.error || `连接失败（HTTP ${response.status}）`);
         setSession(data.sessionId, `${username}@${host}:${port}`);
-        localStorage.setItem('webssh.host', host);
-        localStorage.setItem('webssh.port', String(port));
+        rememberHost(host, port, username);
         $('password').value = '';
         everOpened = false;
         term.reset();
@@ -376,21 +1358,63 @@
     });
     $('reconnectBtn').addEventListener('click', openSocket);
     $('disconnectBtn').addEventListener('click', disconnect);
+    $('savedHosts').addEventListener('change', (event) => applySavedHost(event.target.value));
+    $('savedHostDelete').addEventListener('click', () => {
+      const key = $('savedHosts').value;
+      if (!key) return showToast('请先选择已保存主机', 'err');
+      if (!confirm(`删除已保存主机 ${key}？`)) return;
+      writeHosts(readHosts().filter((entry) => hostKey(entry) !== key));
+      const lastKey = hostKey({
+        host: localStorage.getItem('webssh.host') || '',
+        port: localStorage.getItem('webssh.port') || 22,
+        username: localStorage.getItem('webssh.username') || '',
+      });
+      if (lastKey === key) {
+        localStorage.removeItem('webssh.host');
+        localStorage.removeItem('webssh.port');
+        localStorage.removeItem('webssh.username');
+      }
+      renderSavedHosts();
+      showToast('已删除已保存主机', 'ok');
+    });
     $('uploadBtn').addEventListener('click', uploadFile);
-    $('downloadBtn').addEventListener('click', downloadFile);
+    $('fileToggle').addEventListener('click', () => togglePane('file'));
+    $('monitorToggle').addEventListener('click', () => togglePane('monitor'));
+    initResizer($('fileResizer'), $('filePane'), -1, 440);
+    initResizer($('monitorResizer'), $('monitorPane'), -1, 320);
+    applyPanePrefs();
+    $('powerBtn').addEventListener('click', openPower);
+    $('powerCancel').addEventListener('click', closePower);
+    $('powerShutdown').addEventListener('click', () => requestPower('shutdown'));
+    $('powerReboot').addEventListener('click', () => requestPower('reboot'));
     $('fileInput').addEventListener('change', () => {
       const file = $('fileInput').files[0];
       if (file) setFileStatus(`已选择：${file.name}（${fmtBytes(file.size)}）`);
     });
-    document.querySelectorAll('[data-screen]').forEach((button) => {
-      button.addEventListener('click', () => screenKey(button.dataset.screen));
+    $('treeRefresh').addEventListener('click', loadTree);
+    $('treePath').addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') { event.preventDefault(); loadTree(); }
     });
+    $('newFileBtn').addEventListener('click', () => createEntry('file'));
+    $('newDirBtn').addEventListener('click', () => createEntry('dir'));
+    $('editorClose').addEventListener('click', closeEditor);
+    $('editorSave').addEventListener('click', saveEditor);
+    $('editorText').addEventListener('keydown', (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') { event.preventDefault(); saveEditor(); }
+    });
+    $('power').addEventListener('click', (event) => {
+      if (event.target === $('power') && !powerBusy) closePower();
+    });
+    setInterval(renderUptime, 1000);
     const savedTarget = sessionStorage.getItem('webssh.target');
     if (savedTarget) $('target').textContent = savedTarget;
-    const savedHost = localStorage.getItem('webssh.host');
-    if (savedHost) { $('host').value = savedHost; $('port').value = localStorage.getItem('webssh.port') || '22'; }
+    initLoginMemory();
+    loadSeriesPrefs();
+    renderSeriesToggles();
+    applyPreviewPref();
     updateButtons(false);
     resetMetrics();
+    resetSystemInfo();
     fitTerminal();
     if (sessionId) {
       $('formError').textContent = '正在恢复上次会话…';
