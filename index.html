@@ -1,4 +1,4 @@
-<!doctype html> <html lang=zh-CN> <head> <meta charset=utf-8> <meta name=viewport content="width=device-width,initial-scale=1"> <title>Ubuntu Web SSH</title><link rel=icon href=data:,> <link rel=stylesheet href=https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css> <style>*{box-sizing:border-box}:root{--bg:#0d1117;--panel:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--blue:#2f81f7;--green:#3fb950;--red:#f85149}body,html{height:100%;margin:0}body{display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{color:var(--text);background:#21262d;border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}button:hover:not(:disabled){background:#30363d;border-color:#8b949e}button:disabled{opacity:.4;cursor:not-allowed}button.primary{background:var(--blue);border-color:var(--blue);color:#fff}button.danger{color:#ff7b72}header{height:52px;flex:0 0 52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:#010409;border-bottom:1px solid var(--line)}header strong{font-size:16px;white-space:nowrap}header strong span{color:var(--muted);font-weight:500}.target{color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:32vw}.status{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:12px}.status i{width:8px;height:8px;border-radius:50%;background:#6e7681}.status.ok i{background:var(--green);box-shadow:0 0 6px var(--green)}.spacer{flex:1}main{flex:1;min-height:0;display:flex}.terminal-pane{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0;min-height:0;padding:10px;background:#0b0f14}#terminal{width:100%;flex:1;min-height:0}#terminal .xterm{height:100%}#terminal .xterm-viewport{scrollbar-width:thin;scrollbar-color:rgba(139,148,158,.28) transparent}#terminal .xterm-viewport::-webkit-scrollbar{width:6px;height:6px}#terminal .xterm-viewport::-webkit-scrollbar-track{background:transparent}#terminal .xterm-viewport::-webkit-scrollbar-thumb{background:rgba(139,148,158,.25);border-radius:3px}#terminal .xterm-viewport::-webkit-scrollbar-thumb:hover{background:rgba(139,148,158,.5)}.side-pane{flex:0 0 auto;min-width:240px;max-width:70vw;overflow:auto;padding:10px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:10px;background:#0d1117}.side-pane.hidden,.resizer.hidden{display:none}#filePane{width:440px;overflow:hidden}#monitorPane{width:320px}.file-panel{flex:1;min-height:0;display:flex;flex-direction:column;padding:10px}.resizer{width:9px;flex:0 0 9px;position:relative;z-index:2;cursor:col-resize;touch-action:none;background:transparent}.resizer::after{content:"";position:absolute;inset:0 4px;background:transparent;transition:.15s}.resizer:hover::after,.resizer.dragging::after{background:var(--blue)}body.resizing{cursor:col-resize;user-select:none}button.toggle{padding:4px 9px;font-size:12px;color:var(--muted)}button.toggle.active{color:var(--text);background:#21262d;border-color:#484f58}.sys-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}.sys-item{min-width:0}.sys-item span{display:block;margin-bottom:1px;color:var(--muted);font-size:10px}.sys-item b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 11px/1.4 ui-monospace,Consolas,monospace}.sys-item.wide{grid-column:1/-1}.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}.panel h2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.metric{margin:10px 0 12px}.metric:last-of-type{margin-bottom:2px}.metric.compact{margin:6px 0}.metric-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;font-size:12px}.metric-head span:first-child{color:var(--muted);white-space:nowrap}.metric-head b{font-family:ui-monospace,Consolas,monospace;font-weight:500;font-size:12px;text-align:right}canvas.bar{display:block;width:100%;height:12px}.field{display:flex;gap:8px;margin-top:8px}.field input{min-width:0;flex:1}input{background:#0d1117;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 9px;outline:0}input:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(47,129,247,.2)}input[type=file]{font-size:12px;width:100%;padding:6px}.hint{color:var(--muted);font-size:11px;margin:8px 0 0;line-height:1.5}.hint.err,.status-line.err{color:var(--red)}.status-line{font-size:12px;color:var(--muted);margin-top:8px;min-height:18px;word-break:break-word}.status-line.ok{color:var(--green)}select{background:#0d1117;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 9px;outline:0}select:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(47,129,247,.2)}.saved-host-row{display:flex;gap:8px;margin-top:4px}.saved-host-row select{flex:1;min-width:0}.saved-host-row button{flex:0 0 auto;padding:7px 10px}.cmd-hints{flex:0 0 auto;display:flex;flex-direction:column;gap:5px;max-height:96px;overflow:hidden;padding:6px 9px;background:#0f141b;border:1px solid #21262d;border-radius:7px;font:11px/1.5 ui-monospace,Consolas,monospace}.cmd-hints[hidden]{display:none}.cmd-hint-head{display:flex;align-items:center;gap:6px;min-width:0}.cmd-hint-actions{margin-left:auto;display:flex;gap:4px;flex:0 0 auto}.cmd-toggle{padding:0 7px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:10px/1.7 ui-monospace,Consolas,monospace}.cmd-toggle:hover:not(:disabled){background:#1f2630;border-color:#484f58;color:var(--text)}.cmd-toggle.active{color:#c9d1d9;border-color:#3b4655;background:#1b222c}.cmd-preview{display:flex;gap:8px;align-items:baseline;min-width:0;white-space:nowrap;overflow:hidden}.cmd-preview[hidden]{display:none}.cmd-label{flex:0 0 auto;color:var(--muted);font-size:10px;letter-spacing:.08em}.cmd-preview code{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none}.cmd-preview code::-webkit-scrollbar{display:none}.cmd-preview code.placeholder{color:#484f58}.tok-cmd{color:#79c0ff;font-weight:600}.tok-flag{color:#ffa657}.tok-str{color:#a5d6ff}.tok-var{color:#d2a8ff}.tok-path{color:#7ee787}.cmd-list{display:flex;flex-wrap:nowrap;gap:5px;min-height:24px;overflow-x:auto;overflow-y:hidden;padding-bottom:1px;scrollbar-width:thin;scrollbar-color:rgba(139,148,158,.28) transparent}.cmd-list::-webkit-scrollbar{height:4px}.cmd-list::-webkit-scrollbar-thumb{background:rgba(139,148,158,.28);border-radius:2px}.cmd-item{flex:0 0 auto;display:flex;gap:6px;align-items:baseline;min-width:0;max-width:100%;padding:3px 7px;border:1px solid transparent;border-radius:5px;background:#0d1117;color:var(--text);font:inherit;text-align:left;cursor:pointer}.cmd-item:hover,.cmd-item:focus{border-color:var(--blue);background:#1f2630}.cmd-item mark{background:transparent;color:#79c0ff;font-weight:600}.cmd-item small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}.cmd-empty{color:var(--muted)}.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(1,4,9,.78);backdrop-filter:blur(5px);z-index:20;opacity:0;visibility:hidden;transition:.18s}.overlay.show{opacity:1;visibility:visible}.login-card{width:min(400px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}.login-card h1{font-size:20px;margin:0 0 4px}.login-card p{font-size:12px;color:var(--muted);margin:0 0 18px}.login-card label{display:block;margin-top:10px;font-size:12px;color:var(--muted)}.login-card input{width:100%;margin-top:4px;padding:9px 10px}.login-card .primary{width:100%;margin-top:18px;padding:9px}.form-error{color:var(--red);font-size:12px;min-height:18px;margin-top:10px}#toast{position:fixed;right:18px;bottom:18px;max-width:min(420px,calc(100vw - 36px));background:#21262d;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:6px;padding:10px 14px;font-size:13px;box-shadow:0 8px 28px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s;z-index:30}#toast.show{opacity:1;transform:none}#toast.err{border-left-color:var(--red)}#toast.ok{border-left-color:var(--green)}.charts{display:flex;flex-direction:column;gap:14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.chart-block{min-width:0}.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}.chart-title{font-size:11px;color:var(--text);font-weight:500}.chart-range{color:var(--muted);font-size:10px;font-weight:400;white-space:nowrap}.series-toggles{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:7px}.series-toggle{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:10px/1.5 ui-monospace,Consolas,monospace;opacity:.6;transition:opacity .15s,border-color .15s,background .15s}.series-toggle:hover:not(:disabled){background:#1f2630;border-color:#484f58;color:var(--text)}.series-toggle.active{opacity:1;color:var(--text);background:#1b222c;border-color:#3b4655}.series-toggle i{width:6px;height:6px;border-radius:50%;flex:0 0 auto}.series-toggle b{font-weight:500;color:var(--muted)}.series-toggle.active b{color:var(--text)}.chart-wrap{position:relative}.chart-canvas{display:block;width:100%;height:108px}.chart-tip{position:absolute;top:6px;z-index:2;display:none;flex-direction:column;gap:2px;padding:5px 7px;background:rgba(13,17,23,.96);border:1px solid var(--line);border-radius:5px;box-shadow:0 4px 14px rgba(0,0,0,.35);font:10px/1.4 ui-monospace,Consolas,monospace;color:var(--text);pointer-events:none;white-space:nowrap}.chart-tip.show{display:flex}.chart-tip .tip-time{color:var(--muted);margin-bottom:1px}.chart-tip .tip-row{display:flex;align-items:center;gap:5px}.chart-tip i{display:inline-block;width:6px;height:6px;border-radius:50%;flex:0 0 auto}.tree{flex:1;min-height:120px;overflow:auto;margin-top:8px;padding:4px;border:1px solid var(--line);border-radius:6px;background:#0d1117;font:12px/1.5 ui-monospace,Consolas,monospace}.tree-row{display:flex;align-items:center;gap:3px;min-height:27px;padding-right:4px;border-radius:5px}.tree-row:hover{background:#1f2630}.tree-toggle{width:20px;padding:0;background:none;border:0;color:var(--muted);font-size:11px}.tree-toggle:hover:not(:disabled){background:none;border-color:transparent;color:var(--text)}.tree-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;background:none;border:0;padding:0;color:var(--text);font:inherit;cursor:pointer}.tree-name:hover{color:var(--blue);background:none;border-color:transparent}.tree-size{color:var(--muted);font-size:10px;white-space:nowrap;margin-right:3px}.tree-row button.mini{padding:2px 5px;font-size:10px;background:none;border:0;color:var(--muted);opacity:.5}.tree-row:hover button.mini,.tree-row button.mini:focus{opacity:1}.tree-row button.mini:hover{color:var(--text);background:#30363d;border-color:var(--line)}.tree-empty,.tree-loading{padding:6px;color:var(--muted)}.transfer{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.transfer h3{display:flex;justify-content:space-between;gap:8px;margin:0 0 6px;color:var(--muted);font-size:11px;font-weight:500}.transfer h3 small{font-weight:400;opacity:.75}.transfer .field{margin-top:6px}.power-card h2{margin:0 0 4px;font-size:18px}.power-countdown{margin-top:14px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:#0d1117;color:var(--muted);font-size:12px}.power-countdown.err{color:var(--red)}.power-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.power-overlay{z-index:35}#editor{z-index:25}.editor-card{width:min(760px,calc(100vw - 32px));height:min(70vh,620px);display:flex;flex-direction:column;gap:10px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}.editor-card h2{margin:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.editor-card textarea{flex:1;min-height:0;resize:none;padding:10px;background:#0d1117;color:var(--text);border:1px solid var(--line);border-radius:6px;font:13px/1.5 ui-monospace,Consolas,monospace;outline:0}.editor-card textarea:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(47,129,247,.2)}.editor-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px}.editor-actions .hint{flex:1;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:860px){main{flex-direction:column}.terminal-pane{min-height:52vh}.side-pane{width:auto!important;max-width:none;min-width:0;flex:1 1 auto;border-left:0;border-top:1px solid var(--line)}#filePane{overflow:visible}.resizer{display:none}.target{max-width:20vw}header{gap:6px;padding:0 8px}header strong span,.status{display:none}header button{white-space:nowrap}}</style> </head> <body> <header><strong>Ubuntu <span>Web SSH</span></strong><span id=target class=target>未连接</span><span id=status class=status><i></i><span id=statusText>未连接</span></span><span class=spacer></span><button id=fileToggle class="toggle active" aria-pressed=true title=显示或隐藏文件面板>文件</button><button id=monitorToggle class="toggle active" aria-pressed=true title=显示或隐藏监控面板>监控</button><button id=reconnectBtn disabled=disabled>重连终端</button><button id=disconnectBtn class=danger disabled=disabled>断开</button><button id=powerBtn class=danger disabled=disabled>关机</button></header> <main> <section class=terminal-pane> <div id=terminal></div> <div id=cmdHints class=cmd-hints> <div class=cmd-hint-head><span class=cmd-label>命令助手</span><div class=cmd-hint-actions><button id=cmdPreviewToggle class="cmd-toggle active" type=button aria-pressed=true title="显示或隐藏命令预览">预览</button></div></div> <div id=cmdPreviewRow class=cmd-preview><span class=cmd-label>预览</span><code id=cmdPreview class=placeholder>输入命令时显示高亮预览</code></div> <div id=cmdList class=cmd-list></div> </div> </section> <div id=fileResizer class=resizer title=拖动调整文件面板></div> <aside id=filePane class=side-pane> <section class="panel file-panel"> <h2>文件管理 <span id=treeStatus class=hint style=margin:0>等待连接</span></h2> <div class=field><input id=treePath value=/ placeholder=远程目录路径><button id=treeRefresh>刷新</button></div> <div class=field><button id=newFileBtn>新建文件</button><button id=newDirBtn>新建文件夹</button></div> <div id=tree class=tree><div class=tree-empty>连接后显示目录。</div></div> <div class=transfer> <h3><span>上传文件</span><small>下载请点文件行的「下载」</small></h3> <input id=fileInput type=file> <div class=field><input id=uploadPath value=/tmp/ placeholder="远程目标路径，如 /tmp/file.zip"><button id=uploadBtn>上传</button></div> <div id=fileStatus class=status-line>选择文件后可修改完整目标路径。</div> </div> </section> </aside> <div id=monitorResizer class=resizer title=拖动调整监控面板></div> <aside id=monitorPane class=side-pane> <section class=panel> <h2>系统信息 <span id=sysStatus class=hint style=margin:0>等待连接</span></h2> <div class=sys-grid> <div class=sys-item><span>主机名</span><b id=sysHost>--</b></div> <div class=sys-item><span>运行时间</span><b id=sysUptime>--</b></div> <div class="sys-item wide"><span>系统</span><b id=sysOS>--</b></div> <div class=sys-item><span>内核</span><b id=sysKernel>--</b></div> <div class=sys-item><span>架构</span><b id=sysArch>--</b></div> <div class="sys-item wide"><span>CPU</span><b id=sysCpu>--</b></div> <div class=sys-item><span>核心</span><b id=sysCores>--</b></div> <div class=sys-item><span>负载</span><b id=sysLoad>--</b></div> </div> </section> <section class=panel> <h2>资源监控 <span id=metricsStatus class=hint style=margin:0>等待连接</span></h2> <div class=metric> <div class=metric-head><span>CPU 使用率</span><b id=cpuText>--</b></div><canvas id=cpuBar class=bar></canvas> </div> <div class=metric> <div class=metric-head><span>内存</span><b id=memText>--</b></div><canvas id=memBar class=bar></canvas> </div> <div class=metric> <div class=metric-head><span>根分区 /</span><b id=diskText>--</b></div><canvas id=diskBar class=bar></canvas> </div> <div class="metric compact"><div class=metric-head><span>磁盘 IO</span><b id=ioText>--</b></div></div> <div class="metric compact"><div class=metric-head><span>网络吞吐</span><b id=netText>--</b></div></div> <div class=charts> <div class=chart-block> <div class=chart-head><span class=chart-title>占用率</span><span class=chart-range>最近 2 分钟</span></div> <div id=usageSeries class=series-toggles role=group aria-label=选择占用率指标></div> <div class=chart-wrap><canvas id=usageChart class=chart-canvas role=img aria-label="CPU、内存和磁盘占用率折线图"></canvas><div id=usageTip class=chart-tip></div></div> </div> <div class=chart-block> <div class=chart-head><span class=chart-title>磁盘 IO 与网络</span><span class=chart-range>最近 2 分钟</span></div> <div id=rateSeries class=series-toggles role=group aria-label=选择磁盘与网络指标></div> <div class=chart-wrap><canvas id=rateChart class=chart-canvas role=img aria-label="磁盘读写与网络吞吐折线图"></canvas><div id=rateTip class=chart-tip></div></div> </div> </div> </section> </aside> </main> <div id=login class="overlay show"> <form id=connectForm class=login-card> <h1>连接 Ubuntu Server</h1> <p>已保存主机会记住地址、端口和用户名；密码仅保存在本服务进程内存中，不写入磁盘。</p> <label for=savedHosts>已保存主机</label> <div class=saved-host-row><select id=savedHosts><option value="">选择已保存主机…</option></select><button id=savedHostDelete type=button>删除</button></div> <label for=host>主机 / IP<input id=host placeholder=192.168.1.10 required autocomplete=off></label> <label for=port>端口<input id=port type=number value=22 min=1 max=65535 required></label> <label for=username>用户名<input id=username placeholder=ubuntu required autocomplete=username></label> <label for=password>密码<input id=password type=password required autocomplete=current-password></label> <div id=formError class=form-error></div> <button id=connectBtn class=primary type=submit>连接</button> </form> </div> <div id=power class="overlay power-overlay"> <div class="login-card power-card"> <h2>远程电源操作</h2> <p>服务器会立即关机或重启，当前 SSH 连接与正在运行的任务都会中断。</p> <div id=powerCountdown class=power-countdown>冷静期 3 秒…</div> <div class=power-actions><button id=powerCancel>取消</button><button id=powerReboot disabled=disabled>重启</button><button id=powerShutdown class=danger disabled=disabled>关机</button></div> </div> </div> <div id=editor class=overlay> <div class=editor-card> <h2 id=editorTitle>编辑文件</h2> <textarea id=editorText spellcheck=false placeholder=文件内容></textarea> <div class=editor-actions><span id=editorStatus class=hint></span><button id=editorClose>关闭</button><button id=editorSave class=primary>保存</button></div> </div> </div> <div id=toast></div> <script src=https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.js></script> <script src=https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.js></script> <script> const $ = (id) => document.getElementById(id);
+<!doctype html> <html lang=zh-CN> <head> <meta charset=utf-8> <meta name=viewport content="width=device-width,initial-scale=1"> <title>Ubuntu Web SSH</title><link rel=icon href=data:,> <link rel=stylesheet href=https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css> <style>*{box-sizing:border-box}:root{--bg:#0d1117;--panel:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--blue:#2f81f7;--green:#3fb950;--red:#f85149}body,html{height:100%;margin:0}body{display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{color:var(--text);background:#21262d;border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}button:hover:not(:disabled){background:#30363d;border-color:#8b949e}button:disabled{opacity:.4;cursor:not-allowed}button.primary{background:var(--blue);border-color:var(--blue);color:#fff}button.danger{color:#ff7b72}header{height:52px;flex:0 0 52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:#010409;border-bottom:1px solid var(--line)}header strong{font-size:16px;white-space:nowrap}header strong span{color:var(--muted);font-weight:500}.target{color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:32vw}.status{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:12px}.status i{width:8px;height:8px;border-radius:50%;background:#6e7681}.status.ok i{background:var(--green);box-shadow:0 0 6px var(--green)}.spacer{flex:1}main{flex:1;min-height:0;display:flex}.terminal-pane{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0;min-height:0;padding:10px;background:#0b0f14}#terminal{width:100%;flex:1;min-height:0}#terminal .xterm{height:100%}#terminal .xterm-viewport{scrollbar-width:thin;scrollbar-color:rgba(139,148,158,.28) transparent}#terminal .xterm-viewport::-webkit-scrollbar{width:6px;height:6px}#terminal .xterm-viewport::-webkit-scrollbar-track{background:transparent}#terminal .xterm-viewport::-webkit-scrollbar-thumb{background:rgba(139,148,158,.25);border-radius:3px}#terminal .xterm-viewport::-webkit-scrollbar-thumb:hover{background:rgba(139,148,158,.5)}.side-pane{flex:0 0 auto;min-width:240px;max-width:70vw;overflow:auto;padding:10px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:10px;background:#0d1117}.side-pane.hidden,.resizer.hidden{display:none}#filePane{width:440px;overflow:hidden}#monitorPane{width:320px}.file-panel{flex:1;min-height:0;display:flex;flex-direction:column;padding:10px}.resizer{width:9px;flex:0 0 9px;position:relative;z-index:2;cursor:col-resize;touch-action:none;background:transparent}.resizer::after{content:"";position:absolute;inset:0 4px;background:transparent;transition:.15s}.resizer:hover::after,.resizer.dragging::after{background:var(--blue)}body.resizing{cursor:col-resize;user-select:none}button.toggle{padding:4px 9px;font-size:12px;color:var(--muted)}button.toggle.active{color:var(--text);background:#21262d;border-color:#484f58}.sys-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}.sys-item{min-width:0}.sys-item span{display:block;margin-bottom:1px;color:var(--muted);font-size:10px}.sys-item b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 11px/1.4 ui-monospace,Consolas,monospace}.sys-item.wide{grid-column:1/-1}.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}.panel h2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.metric{margin:10px 0 12px}.metric:last-of-type{margin-bottom:2px}.metric.compact{margin:6px 0}.metric-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;font-size:12px}.metric-head span:first-child{color:var(--muted);white-space:nowrap}.metric-head b{font-family:ui-monospace,Consolas,monospace;font-weight:500;font-size:12px;text-align:right}canvas.bar{display:block;width:100%;height:12px}.field{display:flex;gap:8px;margin-top:8px}.field input{min-width:0;flex:1}input{background:#0d1117;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 9px;outline:0}input:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(47,129,247,.2)}input[type=file]{font-size:12px;width:100%;padding:6px}.hint{color:var(--muted);font-size:11px;margin:8px 0 0;line-height:1.5}.hint.err,.status-line.err{color:var(--red)}.status-line{font-size:12px;color:var(--muted);margin-top:8px;min-height:18px;word-break:break-word}.status-line.ok{color:var(--green)}select{background:#0d1117;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 9px;outline:0}select:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(47,129,247,.2)}.saved-host-row{display:flex;gap:8px;margin-top:4px}.saved-host-row select{flex:1;min-width:0}.saved-host-row button{flex:0 0 auto;padding:7px 10px}.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(1,4,9,.78);backdrop-filter:blur(5px);z-index:20;opacity:0;visibility:hidden;transition:.18s}.overlay.show{opacity:1;visibility:visible}.login-card{width:min(400px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}.login-card h1{font-size:20px;margin:0 0 4px}.login-card p{font-size:12px;color:var(--muted);margin:0 0 18px}.login-card label{display:block;margin-top:10px;font-size:12px;color:var(--muted)}.login-card input{width:100%;margin-top:4px;padding:9px 10px}.login-card .primary{width:100%;margin-top:18px;padding:9px}.form-error{color:var(--red);font-size:12px;min-height:18px;margin-top:10px}#toast{position:fixed;right:18px;bottom:18px;max-width:min(420px,calc(100vw - 36px));background:#21262d;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:6px;padding:10px 14px;font-size:13px;box-shadow:0 8px 28px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s;z-index:30}#toast.show{opacity:1;transform:none}#toast.err{border-left-color:var(--red)}#toast.ok{border-left-color:var(--green)}.charts{display:flex;flex-direction:column;gap:14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.chart-block{min-width:0}.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}.chart-title{font-size:11px;color:var(--text);font-weight:500}.chart-range{color:var(--muted);font-size:10px;font-weight:400;white-space:nowrap}.series-toggles{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:7px}.series-toggle{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:10px/1.5 ui-monospace,Consolas,monospace;opacity:.6;transition:opacity .15s,border-color .15s,background .15s}.series-toggle:hover:not(:disabled){background:#1f2630;border-color:#484f58;color:var(--text)}.series-toggle.active{opacity:1;color:var(--text);background:#1b222c;border-color:#3b4655}.series-toggle i{width:6px;height:6px;border-radius:50%;flex:0 0 auto}.series-toggle b{font-weight:500;color:var(--muted)}.series-toggle.active b{color:var(--text)}.chart-wrap{position:relative}.chart-canvas{display:block;width:100%;height:108px}.chart-tip{position:absolute;top:6px;z-index:2;display:none;flex-direction:column;gap:2px;padding:5px 7px;background:rgba(13,17,23,.96);border:1px solid var(--line);border-radius:5px;box-shadow:0 4px 14px rgba(0,0,0,.35);font:10px/1.4 ui-monospace,Consolas,monospace;color:var(--text);pointer-events:none;white-space:nowrap}.chart-tip.show{display:flex}.chart-tip .tip-time{color:var(--muted);margin-bottom:1px}.chart-tip .tip-row{display:flex;align-items:center;gap:5px}.chart-tip i{display:inline-block;width:6px;height:6px;border-radius:50%;flex:0 0 auto}.tree{flex:1;min-height:120px;overflow:auto;margin-top:8px;padding:4px;border:1px solid var(--line);border-radius:6px;background:#0d1117;font:12px/1.5 ui-monospace,Consolas,monospace}.tree-row{display:flex;align-items:center;gap:3px;min-height:27px;padding-right:4px;border-radius:5px}.tree-row:hover{background:#1f2630}.tree-toggle{width:20px;padding:0;background:none;border:0;color:var(--muted);font-size:11px}.tree-toggle:hover:not(:disabled){background:none;border-color:transparent;color:var(--text)}.tree-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;background:none;border:0;padding:0;color:var(--text);font:inherit;cursor:pointer}.tree-name:hover{color:var(--blue);background:none;border-color:transparent}.tree-size{color:var(--muted);font-size:10px;white-space:nowrap;margin-right:3px}.tree-row button.mini{padding:2px 5px;font-size:10px;background:none;border:0;color:var(--muted);opacity:.5}.tree-row:hover button.mini,.tree-row button.mini:focus{opacity:1}.tree-row button.mini:hover{color:var(--text);background:#30363d;border-color:var(--line)}.tree-empty,.tree-loading{padding:6px;color:var(--muted)}.transfer{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.transfer h3{display:flex;justify-content:space-between;gap:8px;margin:0 0 6px;color:var(--muted);font-size:11px;font-weight:500}.transfer h3 small{font-weight:400;opacity:.75}.transfer .field{margin-top:6px}.power-card h2{margin:0 0 4px;font-size:18px}.power-countdown{margin-top:14px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:#0d1117;color:var(--muted);font-size:12px}.power-countdown.err{color:var(--red)}.power-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.power-overlay{z-index:35}#editor{z-index:25}.editor-card{width:min(760px,calc(100vw - 32px));height:min(70vh,620px);display:flex;flex-direction:column;gap:10px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}.editor-card h2{margin:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.editor-card textarea{flex:1;min-height:0;resize:none;padding:10px;background:#0d1117;color:var(--text);border:1px solid var(--line);border-radius:6px;font:13px/1.5 ui-monospace,Consolas,monospace;outline:0}.editor-card textarea:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(47,129,247,.2)}.editor-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px}.editor-actions .hint{flex:1;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mobile-bar{display:none;position:fixed;bottom:0;left:0;right:0;background:#1a1d21;border-top:2px solid var(--line);padding:6px 4px;padding-bottom:max(6px,env(safe-area-inset-bottom));z-index:100;flex-direction:column;gap:3px;box-shadow:0 -4px 20px rgba(0,0,0,.4)}.mobile-bar.show{display:flex}.kb-input-row{display:flex;gap:4px;align-items:center;padding:0 2px}.kb-input-row input{flex:1;min-width:0;height:34px;background:#0d1117;border:1px solid var(--line);border-radius:6px;color:var(--text);font:14px/1.4 ui-monospace,Consolas,monospace;padding:0 10px;outline:0}.kb-input-row input:focus{border-color:var(--blue)}.kb-input-row button{height:34px;padding:0 12px;font-size:12px;border-radius:6px;white-space:nowrap}.kb-row{display:flex;gap:2px;justify-content:center}.kb{height:32px;min-width:26px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;border-radius:5px;background:#2d333b;border:1px solid #444c56;color:var(--text);touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:all .08s;flex-shrink:0}.kb:active,.kb.active{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(.95)}.kb.fn{background:#1f2428;color:#8b949e;font-size:9px;min-width:24px;padding:0 4px}.kb.fn.active{color:#fff}.kb.w1_5{min-width:36px;font-size:9px}.kb.w2{min-width:46px}.kb.w2_5{min-width:56px}.kb.space{flex:1;min-width:100px}.kb.arrow{font-size:14px;min-width:30px}body.mobile-mode{padding-bottom:200px}body.mobile-mode .mobile-bar{display:flex}body.mobile-mode .side-pane{display:none!important}body.mobile-mode .resizer{display:none!important}body.mobile-mode main{flex-direction:column}body.mobile-mode .terminal-pane{min-height:0;flex:1;padding:6px}body.mobile-mode header{height:40px;flex:0 0 40px;padding:0 8px;gap:6px}body.mobile-mode header strong{font-size:13px}body.mobile-mode header strong span{display:none}body.mobile-mode .target{max-width:25vw;font-size:10px}body.mobile-mode header button.toggle{display:none}@media(max-width:860px){main{flex-direction:column}.terminal-pane{min-height:52vh}.side-pane{width:auto!important;max-width:none;min-width:0;flex:1 1 auto;border-left:0;border-top:1px solid var(--line)}#filePane{overflow:visible}.resizer{display:none}.target{max-width:20vw}header{gap:6px;padding:0 8px}header strong span,.status{display:none}header button{white-space:nowrap}}</style> </head> <body> <header><strong>Ubuntu <span>Web SSH</span></strong><span id=target class=target>未连接</span><span id=status class=status><i></i><span id=statusText>未连接</span></span><span class=spacer></span><button id=fileToggle class="toggle active" aria-pressed=true title=显示或隐藏文件面板>文件</button><button id=monitorToggle class="toggle active" aria-pressed=true title=显示或隐藏监控面板>监控</button><button id=reconnectBtn disabled=disabled>重连终端</button><button id=disconnectBtn class=danger disabled=disabled>断开</button><button id=powerBtn class=danger disabled=disabled>关机</button><button id=mobileToggle title="切换手机模式" style="font-size:16px;padding:4px 10px">📱</button></header> <main> <section class=terminal-pane> <div id=terminal></div> <div id=mobileBar class="mobile-bar"> <div class=kb-input-row> <input id=preInput type=text placeholder="输入内容…" autocomplete=off autocapitalize=off spellcheck=false> <button id=preInputSend class=primary>发送</button> </div> <div class=kb-row> <button class="kb fn" data-key="esc">Esc</button> <button class="kb fn" data-key="f1">F1</button> <button class="kb fn" data-key="f2">F2</button> <button class="kb fn" data-key="f3">F3</button> <button class="kb fn" data-key="f4">F4</button> <button class="kb fn" data-key="f5">F5</button> <button class="kb fn" data-key="f6">F6</button> <button class="kb fn" data-key="f7">F7</button> <button class="kb fn" data-key="f8">F8</button> <button class="kb fn" data-key="f9">F9</button> <button class="kb fn" data-key="f10">F10</button> <button class="kb fn" data-key="f11">F11</button> <button class="kb fn" data-key="f12">F12</button> <button class="kb fn" data-key="delete">Del</button> </div> <div class=kb-row> <button class=kb data-key="`">~</button> <button class=kb data-key="1">1</button> <button class=kb data-key="2">2</button> <button class=kb data-key="3">3</button> <button class=kb data-key="4">4</button> <button class=kb data-key="5">5</button> <button class=kb data-key="6">6</button> <button class=kb data-key="7">7</button> <button class=kb data-key="8">8</button> <button class=kb data-key="9">9</button> <button class=kb data-key="0">0</button> <button class=kb data-key="-">-</button> <button class=kb data-key="=">=</button> <button class="kb w2" data-key="backspace">⌫</button> </div> <div class=kb-row> <button class="kb w1_5" data-key="tab">Tab</button> <button class=kb data-key="q">Q</button> <button class=kb data-key="w">W</button> <button class=kb data-key="e">E</button> <button class=kb data-key="r">R</button> <button class=kb data-key="t">T</button> <button class=kb data-key="y">Y</button> <button class=kb data-key="u">U</button> <button class=kb data-key="i">I</button> <button class=kb data-key="o">O</button> <button class=kb data-key="p">P</button> <button class=kb data-key="[">[</button> <button class=kb data-key="]">]</button> <button class="kb w1_5" data-key="\">\</button> </div> <div class=kb-row> <button class="kb w2" data-key="caps">Caps</button> <button class=kb data-key="a">A</button> <button class=kb data-key="s">S</button> <button class=kb data-key="d">D</button> <button class=kb data-key="f">F</button> <button class=kb data-key="g">G</button> <button class=kb data-key="h">H</button> <button class=kb data-key="j">J</button> <button class=kb data-key="k">K</button> <button class=kb data-key="l">L</button> <button class=kb data-key=";">;</button> <button class=kb data-key="'">'</button> <button class="kb w2_5" data-key="enter">Enter</button> </div> <div class=kb-row> <button class="kb w2_5" data-key="shift">Shift</button> <button class=kb data-key="z">Z</button> <button class=kb data-key="x">X</button> <button class=kb data-key="c">C</button> <button class=kb data-key="v">V</button> <button class=kb data-key="b">B</button> <button class=kb data-key="n">N</button> <button class=kb data-key="m">M</button> <button class=kb data-key=",">,</button> <button class=kb data-key=".">.</button> <button class=kb data-key="/">/</button> <button class="kb w2_5" data-key="shift">Shift</button> <button class="kb arrow" data-key="up">↑</button> </div> <div class=kb-row> <button class="kb w1_5" data-key="ctrl">Ctrl</button> <button class="kb w1_5" data-key="win">Win</button> <button class="kb w1_5" data-key="alt">Alt</button> <button class="kb space" data-key="space">Space</button> <button class="kb w1_5" data-key="alt">Alt</button> <button class="kb w1_5" data-key="ctrl">Ctrl</button> <button class="kb arrow" data-key="left">←</button> <button class="kb arrow" data-key="down">↓</button> <button class="kb arrow" data-key="right">→</button> </div> </div> </section> <div id=fileResizer class=resizer title=拖动调整文件面板></div> <aside id=filePane class=side-pane> <section class="panel file-panel"> <h2>文件管理 <span id=treeStatus class=hint style=margin:0>等待连接</span></h2> <div class=field><input id=treePath value=/ placeholder=远程目录路径><button id=treeRefresh>刷新</button></div> <div class=field><button id=newFileBtn>新建文件</button><button id=newDirBtn>新建文件夹</button></div> <div id=tree class=tree><div class=tree-empty>连接后显示目录。</div></div> <div class=transfer> <h3><span>上传文件</span><small>下载请点文件行的「下载」</small></h3> <input id=fileInput type=file> <div class=field><input id=uploadPath value=/tmp/ placeholder="远程目标路径，如 /tmp/file.zip"><button id=uploadBtn>上传</button></div> <div id=fileStatus class=status-line>选择文件后可修改完整目标路径。</div> </div> </section> </aside> <div id=monitorResizer class=resizer title=拖动调整监控面板></div> <aside id=monitorPane class=side-pane> <section class=panel> <h2>系统信息 <span id=sysStatus class=hint style=margin:0>等待连接</span></h2> <div class=sys-grid> <div class=sys-item><span>主机名</span><b id=sysHost>--</b></div> <div class=sys-item><span>运行时间</span><b id=sysUptime>--</b></div> <div class="sys-item wide"><span>系统</span><b id=sysOS>--</b></div> <div class=sys-item><span>内核</span><b id=sysKernel>--</b></div> <div class=sys-item><span>架构</span><b id=sysArch>--</b></div> <div class="sys-item wide"><span>CPU</span><b id=sysCpu>--</b></div> <div class=sys-item><span>核心</span><b id=sysCores>--</b></div> <div class=sys-item><span>负载</span><b id=sysLoad>--</b></div> </div> </section> <section class=panel> <h2>资源监控 <span id=metricsStatus class=hint style=margin:0>等待连接</span></h2> <div class=metric> <div class=metric-head><span>CPU 使用率</span><b id=cpuText>--</b></div><canvas id=cpuBar class=bar></canvas> </div> <div class=metric> <div class=metric-head><span>内存</span><b id=memText>--</b></div><canvas id=memBar class=bar></canvas> </div> <div class=metric> <div class=metric-head><span>根分区 /</span><b id=diskText>--</b></div><canvas id=diskBar class=bar></canvas> </div> <div class="metric compact"><div class=metric-head><span>磁盘 IO</span><b id=ioText>--</b></div></div> <div class="metric compact"><div class=metric-head><span>网络吞吐</span><b id=netText>--</b></div></div> <div class=charts> <div class=chart-block> <div class=chart-head><span class=chart-title>占用率</span><span class=chart-range>最近 2 分钟</span></div> <div id=usageSeries class=series-toggles role=group aria-label=选择占用率指标></div> <div class=chart-wrap><canvas id=usageChart class=chart-canvas role=img aria-label="CPU、内存和磁盘占用率折线图"></canvas><div id=usageTip class=chart-tip></div></div> </div> <div class=chart-block> <div class=chart-head><span class=chart-title>磁盘 IO 与网络</span><span class=chart-range>最近 2 分钟</span></div> <div id=rateSeries class=series-toggles role=group aria-label=选择磁盘与网络指标></div> <div class=chart-wrap><canvas id=rateChart class=chart-canvas role=img aria-label="磁盘读写与网络吞吐折线图"></canvas><div id=rateTip class=chart-tip></div></div> </div> </div> </section> </aside> </main> <div id=login class="overlay show"> <form id=connectForm class=login-card> <h1>连接 Ubuntu Server</h1> <p>已保存主机会记住地址、端口和用户名；密码仅保存在本服务进程内存中，不写入磁盘。</p> <label for=savedHosts>已保存主机</label> <div class=saved-host-row><select id=savedHosts><option value="">选择已保存主机…</option></select><button id=savedHostDelete type=button>删除</button></div> <label for=host>主机 / IP<input id=host placeholder=192.168.1.10 required autocomplete=off></label> <label for=port>端口<input id=port type=number value=22 min=1 max=65535 required></label> <label for=username>用户名<input id=username placeholder=ubuntu required autocomplete=username></label> <label for=password>密码<input id=password type=password required autocomplete=current-password></label> <div id=formError class=form-error></div> <button id=connectBtn class=primary type=submit>连接</button> </form> </div> <div id=power class="overlay power-overlay"> <div class="login-card power-card"> <h2>远程电源操作</h2> <p>服务器会立即关机或重启，当前 SSH 连接与正在运行的任务都会中断。</p> <div id=powerCountdown class=power-countdown>冷静期 3 秒…</div> <div class=power-actions><button id=powerCancel>取消</button><button id=powerReboot disabled=disabled>重启</button><button id=powerShutdown class=danger disabled=disabled>关机</button></div> </div> </div> <div id=editor class=overlay> <div class=editor-card> <h2 id=editorTitle>编辑文件</h2> <textarea id=editorText spellcheck=false placeholder=文件内容></textarea> <div class=editor-actions><span id=editorStatus class=hint></span><button id=editorClose>关闭</button><button id=editorSave class=primary>保存</button></div> </div> </div> <div id=toast></div> <script src=https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.js></script> <script src=https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.js></script> <script> const $ = (id) => document.getElementById(id);
     const term = new Terminal({
       cursorBlink: true, fontFamily: '"Cascadia Mono","JetBrains Mono",Consolas,monospace', fontSize: 14, lineHeight: 1.15, scrollback: 5000,
       theme: { background: '#0b0f14', foreground: '#d7e1ea', cursor: '#7ee787', selectionBackground: '#264f78' }
@@ -41,13 +41,11 @@
     let systemBootTime = 0;
     let powerTimer = null;
     let powerBusy = false;
-    let hintTimer = null;
-    let hintEntries = [];
-    let hintSignature = '';
-    const PREVIEW_KEY = 'webssh.preview';
-    let previewEnabled = localStorage.getItem(PREVIEW_KEY) !== '0';
     const PANE_KEY = 'webssh.panes';
     const HOSTS_KEY = 'webssh.hosts';
+    const MOBILE_KEY = 'webssh.mobile';
+    let mobileMode = false;
+    let activeModifiers = new Set();
     function showToast(text, type = '') {
       const el = $('toast');
       clearTimeout(toastTimer);
@@ -81,7 +79,6 @@
       closeEditor();
       closePower();
       resetSystemInfo();
-      hideHints();
     }
     function send(message) {
       if (!socket || socket.readyState !== WebSocket.OPEN) return false;
@@ -127,7 +124,6 @@
         if (ws !== socket) return;
         socket = null;
         stopMetrics();
-        hideHints();
         updateButtons(false);
         if (event.code === 4001) {
           clearSession();
@@ -1039,281 +1035,11 @@
       }
     }
 
-    const COMMON_COMMANDS = [
-      { cmd: 'ls', desc: '列出目录内容' }, { cmd: 'cd', desc: '切换目录' }, { cmd: 'pwd', desc: '显示当前目录' },
-      { cmd: 'tail', desc: '查看文件末尾' }, { cmd: 'grep', desc: '搜索文本' }, { cmd: 'cat', desc: '查看文件内容' },
-      { cmd: 'less', desc: '分页查看文件' }, { cmd: 'head', desc: '查看文件开头' }, { cmd: 'cp', desc: '复制文件/目录' },
-      { cmd: 'mv', desc: '移动或重命名' }, { cmd: 'rm', desc: '删除文件/目录' }, { cmd: 'mkdir', desc: '新建目录' },
-      { cmd: 'rmdir', desc: '删除空目录' }, { cmd: 'touch', desc: '新建空文件' }, { cmd: 'find', desc: '查找文件' },
-      { cmd: 'locate', desc: '快速定位文件' }, { cmd: 'chmod', desc: '修改权限' }, { cmd: 'chown', desc: '修改所有者' },
-      { cmd: 'chgrp', desc: '修改所属组' }, { cmd: 'stat', desc: '查看文件状态' }, { cmd: 'file', desc: '识别文件类型' },
-      { cmd: 'wc', desc: '统计行数/字数' }, { cmd: 'sort', desc: '排序文本行' }, { cmd: 'uniq', desc: '去除重复行' },
-      { cmd: 'cut', desc: '按列截取文本' }, { cmd: 'sed', desc: '流式编辑文本' }, { cmd: 'awk', desc: '文本处理语言' },
-      { cmd: 'xargs', desc: '把输入转为参数' }, { cmd: 'tee', desc: '同时输出到文件和终端' }, { cmd: 'diff', desc: '比较文件差异' },
-      { cmd: 'ln', desc: '创建链接' }, { cmd: 'ps', desc: '查看进程' }, { cmd: 'top', desc: '实时进程监控' },
-      { cmd: 'htop', desc: '交互式进程监控' }, { cmd: 'kill', desc: '结束进程' }, { cmd: 'pkill', desc: '按名称结束进程' },
-      { cmd: 'df', desc: '查看磁盘空间' }, { cmd: 'du', desc: '统计目录大小' }, { cmd: 'free', desc: '查看内存使用' },
-      { cmd: 'systemctl', desc: '管理 systemd 服务' }, { cmd: 'service', desc: '管理系统服务' }, { cmd: 'journalctl', desc: '查看系统日志' },
-      { cmd: 'apt', desc: '软件包管理' }, { cmd: 'apt-get', desc: '软件包管理（经典）' }, { cmd: 'dpkg', desc: '管理 deb 包' },
-      { cmd: 'snap', desc: '管理 snap 包' }, { cmd: 'docker', desc: '容器管理' }, { cmd: 'git', desc: '版本控制' },
-      { cmd: 'ssh', desc: '远程登录' }, { cmd: 'scp', desc: '远程复制文件' }, { cmd: 'sftp', desc: 'SFTP 文件传输' },
-      { cmd: 'rsync', desc: '增量同步文件' }, { cmd: 'tar', desc: '打包/解包' }, { cmd: 'gzip', desc: 'gzip 压缩' },
-      { cmd: 'zip', desc: '创建 zip 压缩包' }, { cmd: 'unzip', desc: '解压 zip' }, { cmd: 'curl', desc: '发送 HTTP 请求' },
-      { cmd: 'wget', desc: '下载文件' }, { cmd: 'nano', desc: '简单文本编辑器' }, { cmd: 'vim', desc: '文本编辑器' },
-      { cmd: 'vi', desc: '经典文本编辑器' }, { cmd: 'ip', desc: '网络接口/路由' }, { cmd: 'ss', desc: '查看端口连接' },
-      { cmd: 'netstat', desc: '查看网络连接' }, { cmd: 'ping', desc: '测试网络连通' }, { cmd: 'traceroute', desc: '追踪网络路由' },
-      { cmd: 'dig', desc: 'DNS 查询' }, { cmd: 'nslookup', desc: 'DNS 查询（交互）' }, { cmd: 'hostname', desc: '查看/设置主机名' },
-      { cmd: 'uname', desc: '查看内核/系统信息' }, { cmd: 'uptime', desc: '查看运行时间/负载' }, { cmd: 'date', desc: '显示日期时间' },
-      { cmd: 'whoami', desc: '显示当前用户' }, { cmd: 'id', desc: '显示用户与组 ID' }, { cmd: 'who', desc: '查看登录用户' },
-      { cmd: 'w', desc: '查看登录用户与负载' }, { cmd: 'env', desc: '查看环境变量' }, { cmd: 'export', desc: '设置环境变量' },
-      { cmd: 'history', desc: '查看命令历史' }, { cmd: 'which', desc: '查找命令路径' }, { cmd: 'whereis', desc: '查找程序/手册位置' },
-      { cmd: 'mount', desc: '挂载文件系统' }, { cmd: 'umount', desc: '卸载文件系统' }, { cmd: 'lsblk', desc: '列出块设备' },
-      { cmd: 'fdisk', desc: '磁盘分区工具' }, { cmd: 'blkid', desc: '查看块设备 UUID' }, { cmd: 'lsof', desc: '查看进程打开的文件' },
-      { cmd: 'crontab', desc: '管理定时任务' }, { cmd: 'useradd', desc: '新建用户' }, { cmd: 'usermod', desc: '修改用户' },
-      { cmd: 'passwd', desc: '修改密码' }, { cmd: 'su', desc: '切换用户' }, { cmd: 'sudo', desc: '以其他用户执行' },
-      { cmd: 'tmux', desc: '终端复用器' }, { cmd: 'screen', desc: '终端会话管理' }, { cmd: 'make', desc: '构建项目' },
-      { cmd: 'gcc', desc: 'C 编译器' }, { cmd: 'python3', desc: 'Python 3' }, { cmd: 'pip3', desc: 'Python 包管理' },
-      { cmd: 'node', desc: 'Node.js' }, { cmd: 'npm', desc: 'Node 包管理' }, { cmd: 'java', desc: 'Java 运行时' },
-      { cmd: 'dmesg', desc: '查看内核日志' }, { cmd: 'lscpu', desc: '查看 CPU 信息' }, { cmd: 'lsmem', desc: '查看内存布局' },
-      { cmd: 'nginx', desc: 'Nginx 服务' }, { cmd: 'ufw', desc: '简易防火墙' }, { cmd: 'iptables', desc: '防火墙规则' },
-      { cmd: 'certbot', desc: '申请 TLS 证书' }, { cmd: 'pm2', desc: 'Node 进程管理' }, { cmd: 'kubectl', desc: 'Kubernetes 客户端' },
-      { cmd: 'helm', desc: 'Kubernetes 包管理' }, { cmd: 'jq', desc: '处理 JSON' }, { cmd: 'watch', desc: '定时重复执行命令' },
-      { cmd: 'openssl', desc: '加密与证书工具' }, { cmd: 'ssh-keygen', desc: '生成 SSH 密钥' }, { cmd: 'supervisorctl', desc: '管理 supervisor 进程' },
-    ];
-    const SUBCOMMANDS = {
-      docker: [['ps', '查看运行中的容器'], ['ps -a', '查看所有容器'], ['images', '列出镜像'], ['run -it', '交互式运行容器'], ['exec -it', '进入运行中的容器'], ['logs -f', '实时查看日志'], ['build -t', '构建镜像'], ['compose up -d', '后台启动 compose'], ['compose down', '停止并移除 compose'], ['system prune -f', '清理无用资源']],
-      git: [['status', '查看工作区状态'], ['pull', '拉取远程更新'], ['push', '推送到远程'], ['fetch', '获取远程引用'], ['log --oneline', '简洁提交日志'], ['add -A', '暂存全部修改'], ['commit -m', '提交修改'], ['checkout -b', '创建并切换分支'], ['switch', '切换分支'], ['diff', '查看差异'], ['stash', '暂存当前修改']],
-      systemctl: [['status', '查看服务状态'], ['restart', '重启服务'], ['start', '启动服务'], ['stop', '停止服务'], ['reload', '重新加载配置'], ['enable', '设置开机自启'], ['disable', '取消开机自启'], ['is-active', '检查是否运行'], ['list-units', '列出运行单元'], ['daemon-reload', '重载 systemd 配置']],
-      apt: [['update', '更新软件源'], ['upgrade', '升级已安装软件'], ['install', '安装软件'], ['remove', '卸载软件'], ['purge', '卸载并删除配置'], ['search', '搜索软件包'], ['list --installed', '查看已安装软件'], ['autoremove', '清理无用依赖']],
-      journalctl: [['-u', '查看指定服务日志'], ['-f', '实时跟踪日志'], ['--since today', '查看今天的日志'], ['--since "1 hour ago"', '查看最近一小时'], ['-p err', '只看错误级别'], ['--no-pager', '不使用分页器']],
-      df: [['-h', '以易读单位显示'], ['-i', '查看 inode 使用'], ['-T', '显示文件系统类型']],
-      du: [['-sh', '统计目录总大小'], ['-h --max-depth=1', '按一级目录统计'], ['-ah', '包含文件逐项显示']],
-      ps: [['aux', '显示所有进程'], ['-ef', '显示完整进程信息'], ['-eo pid,cmd', '自定义输出列']],
-      ls: [['-la', '显示隐藏文件和详情'], ['-lh', '易读大小'], ['-lah', '详情 + 易读大小'], ['-R', '递归列出'], ['-lt', '按修改时间排序']],
-      grep: [['-rn', '递归搜索并显示行号'], ['-i', '忽略大小写'], ['-v', '反向匹配'], ['-E', '使用扩展正则']],
-      find: [['. -name', '按名称查找'], ['-type f', '只查找文件'], ['-type d', '只查找目录'], ['-mtime -1', '最近一天修改'], ['-delete', '删除匹配项']],
-      tar: [['-czf', '创建 gzip 压缩包'], ['-xzf', '解压 gzip 压缩包'], ['-tzf', '查看压缩包内容'], ['-cjf', '创建 bzip2 压缩包'], ['-xjf', '解压 bzip2 压缩包']],
-      ssh: [['-p', '指定端口'], ['-i', '指定私钥'], ['-L', '本地端口转发'], ['-R', '远程端口转发'], ['-v', '调试连接']],
-      scp: [['-r', '递归复制目录'], ['-P', '指定端口'], ['-i', '指定私钥']],
-      curl: [['-I', '只获取响应头'], ['-L', '跟随重定向'], ['-o', '保存到文件'], ['-X POST', '发送 POST'], ['-H', '添加请求头'], ['-d', '发送请求体']],
-      ip: [['addr', '查看 IP 地址'], ['link', '查看网卡'], ['route', '查看路由'], ['-br a', '简洁查看地址']],
-      ss: [['-tlnp', '查看监听中的 TCP 端口'], ['-ulnp', '查看监听中的 UDP 端口'], ['-s', '查看连接统计']],
-      chmod: [['+x', '添加执行权限'], ['755', '目录常用权限'], ['644', '文件常用权限'], ['-R', '递归修改']],
-      kill: [['-9', '强制结束'], ['-15', '正常终止']],
-      mount: [['-t', '指定文件系统类型'], ['-o', '指定挂载选项']],
-      nginx: [['-t', '检查配置'], ['-s reload', '平滑重载配置'], ['-s stop', '停止服务']],
-      ufw: [['status', '查看防火墙状态'], ['allow', '允许端口/服务'], ['deny', '拒绝端口/服务'], ['enable', '启用防火墙'], ['disable', '停用防火墙']],
-      pm2: [['list', '查看进程列表'], ['start', '启动应用'], ['stop', '停止应用'], ['restart', '重启应用'], ['logs', '查看日志'], ['save', '保存进程列表']],
-      kubectl: [['get pods', '查看 Pod'], ['get svc', '查看 Service'], ['get nodes', '查看节点'], ['logs -f', '跟踪日志'], ['describe', '查看资源详情'], ['apply -f', '应用 YAML'], ['exec -it', '进入容器']],
-      helm: [['list', '查看已安装 Chart'], ['install', '安装 Chart'], ['upgrade', '升级 Chart'], ['uninstall', '卸载 Chart']],
-      supervisorctl: [['status', '查看进程状态'], ['restart', '重启进程'], ['start', '启动进程'], ['stop', '停止进程'], ['reread', '重新读取配置']],
-      openssl: [['x509', '处理证书'], ['req', '生成证书请求'], ['s_client', '测试 TLS 连接'], ['dgst', '计算摘要']],
-      'ssh-keygen': [['-t ed25519', '生成 Ed25519 密钥'], ['-t rsa -b 4096', '生成 RSA 密钥'], ['-R', '从 known_hosts 删除']],
-      iptables: [['-L', '列出规则'], ['-A', '追加规则'], ['-D', '删除规则'], ['-F', '清空规则']],
-    };
-    const FLAGS = {
-      ls: [['-la', '显示隐藏文件和详情'], ['-lh', '易读大小'], ['-R', '递归列出']],
-      rm: [['-rf', '递归强制删除'], ['-i', '删除前确认']],
-      cp: [['-r', '递归复制'], ['-a', '保留属性复制']],
-      mv: [['-i', '覆盖前确认'], ['-n', '不覆盖已有文件']],
-      tar: [['-czf', '创建 gzip 压缩包'], ['-xzf', '解压 gzip 压缩包'], ['-tzf', '查看内容']],
-      ssh: [['-p', '指定端口'], ['-i', '指定私钥'], ['-v', '调试连接']],
-      curl: [['-I', '只获取响应头'], ['-L', '跟随重定向'], ['-o', '保存到文件']],
-      grep: [['-rn', '递归搜索'], ['-i', '忽略大小写'], ['-v', '反向匹配']],
-      chmod: [['-R', '递归修改'], ['-v', '显示处理过程']],
-      chown: [['-R', '递归修改']],
-    };
-    function escapeHtml(text) {
-      return String(text).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-    }
-    function highlightPreview(fragment) {
-      const tokens = fragment.match(/\s+|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\$\{[^}]*\}|\$[A-Za-z_]\w*|\S+/g) || [];
-      let seenCommand = false;
-      return tokens.map((token) => {
-        if (/^\s+$/.test(token)) return escapeHtml(token);
-        let kind = '';
-        if (/^["']/.test(token)) kind = 'tok-str';
-        else if (/^\$/.test(token)) kind = 'tok-var';
-        else if (!seenCommand) { kind = 'tok-cmd'; seenCommand = true; }
-        else if (/^-/.test(token)) kind = 'tok-flag';
-        else if (token.includes('/')) kind = 'tok-path';
-        return kind ? `<span class="${kind}">${escapeHtml(token)}</span>` : escapeHtml(token);
-      }).join('');
-    }
-    function highlightMatch(label, prefix, index) {
-      if (!prefix) return escapeHtml(label);
-      return `${escapeHtml(label.slice(0, index))}<mark>${escapeHtml(label.slice(index, index + prefix.length))}</mark>${escapeHtml(label.slice(index + prefix.length))}`;
-    }
-    const WRAPPERS = new Set(['sudo', 'doas', 'time', 'nohup', 'command', 'exec', 'env', 'watch', 'nice', 'ionice']);
-    const QUICK_COMMANDS = [
-      { cmd: 'ls -la', desc: '列出目录详情' }, { cmd: 'tail -f ', desc: '实时查看日志文件' },
-      { cmd: 'grep -rn ', desc: '递归搜索文本' }, { cmd: 'systemctl status ', desc: '查看服务状态' },
-      { cmd: 'docker ps', desc: '查看运行中的容器' }, { cmd: 'git status', desc: '查看 Git 状态' },
-      { cmd: 'df -h', desc: '查看磁盘空间' }, { cmd: 'htop', desc: '实时进程监控' },
-    ];
-    function parseCommandLine(fragment) {
-      const segment = fragment.trim().split(/\s*(?:&&|\|\||[|;])\s*/).pop() || '';
-      const trailing = /\s$/.test(segment);
-      const trimmed = segment.trim();
-      if (!trimmed) return null;
-      const tokens = trimmed.split(/\s+/);
-      let index = 0;
-      while (index < tokens.length - 1) {
-        const token = tokens[index];
-        if (!WRAPPERS.has(token) && !/^[A-Za-z_]\w*=/.test(token)) break;
-        index += 1;
-        while (index < tokens.length - 1 && tokens[index].startsWith('-')) {
-          const option = tokens[index];
-          index += 1;
-          if (/^-[ugpCrTU]$/.test(option) && index < tokens.length - 1) index += 1;
-        }
-      }
-      const base = tokens[index];
-      if (!base) return null;
-      if (tokens.length - index === 1 && !trailing) return { mode: 'command', base, prefix: base };
-      return { mode: 'sub', base, prefix: trailing ? '' : tokens[tokens.length - 1] };
-    }
-    function commandEntries(state) {
-      if (state.mode === 'command') {
-        const prefix = state.prefix.toLowerCase();
-        return COMMON_COMMANDS
-          .map((entry) => ({ ...entry, starts: entry.cmd.toLowerCase().startsWith(prefix) }))
-          .filter((entry) => entry.starts || (prefix.length >= 2 && entry.cmd.toLowerCase().includes(prefix)))
-          .sort((a, b) => Number(b.starts) - Number(a.starts) || a.cmd.localeCompare(b.cmd))
-          .slice(0, 10)
-          .map((entry) => ({
-            label: entry.cmd, prefix: state.prefix, matchIndex: 0,
-            insert: entry.cmd.slice(state.prefix.length) + ' ', desc: entry.desc,
-          }));
-      }
-      const prefix = state.prefix.toLowerCase();
-      const source = prefix.startsWith('-') ? (FLAGS[state.base] || []) : (SUBCOMMANDS[state.base] || []);
-      return source.filter(([text]) => text.toLowerCase().startsWith(prefix)).slice(0, 10).map(([text, desc]) => ({
-        label: `${state.base} ${text}`, prefix: state.prefix, matchIndex: state.base.length + 1,
-        insert: text.slice(state.prefix.length) + ' ', desc,
-      }));
-    }
-    function currentCommandFragment() {
-      const active = term.buffer.active;
-      if (active.type !== 'normal') return null;
-      let rowIndex = active.baseY + active.cursorY;
-      let line = active.getLine(rowIndex);
-      if (!line) {
-        rowIndex = active.cursorY;
-        line = active.getLine(rowIndex);
-      }
-      if (!line) return null;
-      if (line.translateToString(true, active.cursorX).trim()) return null;
-      let raw = line.translateToString(true, 0, active.cursorX);
-      while (rowIndex > 0) {
-        const current = active.getLine(rowIndex);
-        if (!current || !current.isWrapped) break;
-        rowIndex -= 1;
-        const previous = active.getLine(rowIndex);
-        if (!previous) break;
-        raw = previous.translateToString(true) + raw;
-      }
-      const match = raw.match(/.*(?:[$#%❯])\s+(.*)$/s);
-      return match ? match[1] : null;
-    }
-    function renderHints(fragment, entries, mode) {
-      const preview = $('cmdPreview');
-      preview.classList.toggle('placeholder', mode !== 'edit');
-      if (mode === 'idle') preview.textContent = '输入命令时显示高亮预览';
-      else if (mode === 'blocked') preview.textContent = '全屏程序或非命令行输入中';
-      else preview.innerHTML = highlightPreview(fragment);
-      const list = $('cmdList');
-      list.replaceChildren();
-      hintEntries = entries;
-      if (!entries.length) {
-        const empty = document.createElement('span');
-        empty.className = 'cmd-empty';
-        empty.textContent = mode === 'blocked'
-          ? '按 Tab 使用远程 shell 补全'
-          : mode === 'idle' ? '输入命令后显示常用命令和参数提示'
-            : '没有匹配的提示，可继续输入或按 Tab 使用 shell 补全';
-        list.append(empty);
-      } else {
-        entries.forEach((entry, index) => {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.className = 'cmd-item';
-          button.dataset.index = String(index);
-          const label = document.createElement('span');
-          label.innerHTML = highlightMatch(entry.label, entry.prefix, entry.matchIndex);
-          const desc = document.createElement('small');
-          desc.textContent = entry.desc;
-          button.append(label, desc);
-          list.append(button);
-        });
-      }
-      if (mode === 'edit') requestAnimationFrame(() => { preview.scrollLeft = preview.scrollWidth; });
-    }
-    function updateHints() {
-      const fragment = currentCommandFragment();
-      let mode = 'edit', entries = [];
-      if (fragment === null) {
-        mode = 'blocked';
-      } else if (!fragment.trim()) {
-        mode = 'idle';
-        entries = QUICK_COMMANDS.map((entry) => ({
-          label: entry.cmd.trim(), prefix: '', matchIndex: 0,
-          insert: entry.cmd.endsWith(' ') ? entry.cmd : `${entry.cmd} `, desc: entry.desc,
-        }));
-      } else {
-        const state = parseCommandLine(fragment);
-        entries = state ? commandEntries(state) : [];
-      }
-      const signature = `${mode}\u0000${fragment || ''}\u0000${entries.map((entry) => entry.label).join('|')}`;
-      if (signature === hintSignature) return;
-      hintSignature = signature;
-      renderHints(fragment || '', entries, mode);
-    }
-    function scheduleHints() {
-      if (hintTimer) return;
-      hintTimer = setTimeout(() => {
-        hintTimer = null;
-        updateHints();
-      }, 120);
-    }
-    function hideHints() {
-      clearTimeout(hintTimer);
-      hintTimer = null;
-      hintSignature = '';
-      hintEntries = [];
-      renderHints('', [], 'blocked');
-    }
-    function applyPreviewPref() {
-      $('cmdPreviewRow').hidden = !previewEnabled;
-      $('cmdPreviewToggle').classList.toggle('active', previewEnabled);
-      $('cmdPreviewToggle').setAttribute('aria-pressed', String(previewEnabled));
-      $('cmdPreviewToggle').title = previewEnabled ? '隐藏命令预览' : '显示命令预览';
-      scheduleFit();
-    }
-    $('cmdList').addEventListener('pointerdown', (event) => {
-      const button = event.target.closest('.cmd-item');
-      if (!button) return;
-      event.preventDefault();
-      const entry = hintEntries[Number(button.dataset.index)];
-      if (entry && send({ type: 'input', data: entry.insert })) {
-        hintSignature = '';
-        scheduleHints();
-        term.focus();
-      }
-    });
-    $('cmdPreviewToggle').addEventListener('click', () => {
-      previewEnabled = !previewEnabled;
-      localStorage.setItem(PREVIEW_KEY, previewEnabled ? '1' : '0');
-      applyPreviewPref();
-    });
-
-    if (typeof term.onWriteParsed === 'function') term.onWriteParsed(scheduleHints);
     term.onData((data) => {
       send({ type: 'input', data });
-      scheduleHints();
     });
     term.onResize(({ cols, rows }) => send({ type: 'resize', cols, rows }));
-    window.addEventListener('resize', () => { scheduleFit(); renderBars(); drawCharts(); scheduleHints(); });
+    window.addEventListener('resize', () => { scheduleFit(); renderBars(); drawCharts(); });
     Object.keys(CHARTS).forEach((name) => {
       const canvas = $(CHARTS[name].canvas);
       canvas.addEventListener('pointermove', (event) => chartHover(name, event));
@@ -1411,11 +1137,116 @@
     initLoginMemory();
     loadSeriesPrefs();
     renderSeriesToggles();
-    applyPreviewPref();
     updateButtons(false);
     resetMetrics();
     resetSystemInfo();
     fitTerminal();
+    function detectMobile() {
+      return window.innerWidth <= 768;
+    }
+    function setMobileMode(enabled) {
+      mobileMode = enabled;
+      document.body.classList.toggle('mobile-mode', enabled);
+      $('mobileToggle').textContent = enabled ? '💻' : '📱';
+      $('mobileToggle').title = enabled ? '切换到电脑模式' : '切换到手机模式';
+      localStorage.setItem(MOBILE_KEY, enabled ? '1' : '0');
+      if (enabled) {
+        $('filePane').classList.add('hidden');
+        $('monitorPane').classList.add('hidden');
+        $('fileResizer').classList.add('hidden');
+        $('monitorResizer').classList.add('hidden');
+      } else {
+        $('filePane').classList.remove('hidden');
+        $('monitorPane').classList.remove('hidden');
+      }
+      scheduleFit();
+    }
+    function sendKey(key) {
+      const keyMap = {
+        'up': '\x1b[A', 'down': '\x1b[B', 'right': '\x1b[C', 'left': '\x1b[D',
+        'enter': '\r', 'tab': '\t', 'esc': '\x1b', 'backspace': '\x7f', 'space': ' ',
+        'delete': '\x1b[3~', 'caps': '',
+        'f1': '\x1bOP', 'f2': '\x1bOQ', 'f3': '\x1bOR', 'f4': '\x1bOS',
+        'f5': '\x1b[15~', 'f6': '\x1b[17~', 'f7': '\x1b[18~', 'f8': '\x1b[19~',
+        'f9': '\x1b[20~', 'f10': '\x1b[21~', 'f11': '\x1b[23~', 'f12': '\x1b[24~',
+      };
+      const ctrlMap = {
+        'a': '\x01', 'b': '\x02', 'c': '\x03', 'd': '\x04', 'e': '\x05', 'f': '\x06',
+        'g': '\x07', 'h': '\x08', 'i': '\x09', 'j': '\x0a', 'k': '\x0b', 'l': '\x0c',
+        'm': '\x0d', 'n': '\x0e', 'o': '\x0f', 'p': '\x10', 'q': '\x11', 'r': '\x12',
+        's': '\x13', 't': '\x14', 'u': '\x15', 'v': '\x16', 'w': '\x17', 'x': '\x18',
+        'y': '\x19', 'z': '\x1a',
+      };
+      if (key === 'caps') return;
+      let data = keyMap[key];
+      if (!data && key.length === 1) data = key;
+      if (!data) return;
+      if (activeModifiers.has('ctrl') && key.length === 1) {
+        const lower = key.toLowerCase();
+        if (ctrlMap[lower]) {
+          data = ctrlMap[lower];
+          activeModifiers.delete('ctrl');
+          updateModifierUI();
+        }
+      }
+      if (activeModifiers.has('alt') && data.length === 1) {
+        data = '\x1b' + data;
+        activeModifiers.delete('alt');
+        updateModifierUI();
+      }
+      if (activeModifiers.has('shift') && key.length === 1) {
+        data = key.toUpperCase();
+        activeModifiers.delete('shift');
+        updateModifierUI();
+      }
+      send({ type: 'input', data });
+      term.focus();
+    }
+    function updateModifierUI() {
+      document.querySelectorAll('.kb[data-key]').forEach(btn => {
+        const key = btn.dataset.key;
+        btn.classList.toggle('active', activeModifiers.has(key));
+      });
+    }
+    function initMobileMode() {
+      const saved = localStorage.getItem(MOBILE_KEY);
+      const shouldEnable = saved === '1' || (saved === null && detectMobile());
+      setMobileMode(shouldEnable);
+    }
+    $('mobileToggle').addEventListener('click', () => setMobileMode(!mobileMode));
+    document.querySelectorAll('.kb[data-key]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const key = btn.dataset.key;
+        if (['ctrl', 'alt', 'shift', 'win'].includes(key)) {
+          if (activeModifiers.has(key)) activeModifiers.delete(key);
+          else activeModifiers.add(key);
+          updateModifierUI();
+        } else {
+          sendKey(key);
+        }
+      });
+    });
+    $('preInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        const value = $('preInput').value;
+        if (value) {
+          send({ type: 'input', data: value + '\r' });
+          $('preInput').value = '';
+        }
+      }
+    });
+    $('preInputSend').addEventListener('click', () => {
+      const value = $('preInput').value;
+      if (value) {
+        send({ type: 'input', data: value + '\r' });
+        $('preInput').value = '';
+      }
+      $('preInput').focus();
+    });
+    initMobileMode();
+
     if (sessionId) {
       $('formError').textContent = '正在恢复上次会话…';
       $('connectBtn').disabled = true;
